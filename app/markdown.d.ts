@@ -1,0 +1,25 @@
+declare module "*/books.md" {
+  const books: import("./books").Book[]
+  export default books
+  export const original: boolean
+}
+declare module "*/site.md" {
+  const site: Record<"title"|"description"|"owner"|"logo"|"projectsNav"|"aboutNav"|"booksNav"|"back"|"copyright",string> & {socials:{name:string;url:string}[]}
+  export default site
+}
+declare module "*/home.md" {
+  const home: Record<"location"|"greeting"|"name"|"intro"|"current"|"scroll",string>
+  export default home
+}
+declare module "*/projects.md" {
+  const data:{label:string;heading:string;projects:{name:string;description:string;url:string;image:string;background?:string}[]}
+  export default data
+}
+declare module "*/about.md" {
+  const about:{label:string;heading:string;body:string;photos:{image:string;alt:string}[]}
+  export default about
+}
+declare module "*/bookshelf.md" {
+  const shelf: Record<"label"|"heading"|"invite"|"visitors"|"dialog"|"prompt"|"placeholder"|"privacy",string>
+  export default shelf
+}

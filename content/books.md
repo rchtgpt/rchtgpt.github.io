@@ -1,0 +1,19 @@
+---
+books:
+  - https://openlibrary.org/works/OL27846746W/Chip_War
+  - https://openlibrary.org/works/OL17357767W/Algorithms_to_Live_By
+  - https://openlibrary.org/works/OL8928012W/Poor_Charlies_Almanack
+  - https://openlibrary.org/works/OL17592794W/Pre-Suasion
+  - https://openlibrary.org/works/OL19293745W/Designing_Data-Intensive_Applications
+  - https://openlibrary.org/works/OL16027047W/The_Total_Money_Makeover
+  - https://openlibrary.org/works/OL264706W/Bhagavad_Gita
+  - https://openlibrary.org/works/OL44579953W/The_Philosopher_in_the_Valley
+  - https://openlibrary.org/works/OL35713502W/Doppelganger
+  - https://openlibrary.org/works/OL46696818W/Mobilize
+  - https://openlibrary.org/works/OL45588122W/Heartland
+  - https://openlibrary.org/works/OL1185120W/The_Art_of_Doing_Science_and_Engineering
+  - https://openlibrary.org/works/OL8982032W/I_Will_Teach_You_to_Be_Rich
+  - https://openlibrary.org/works/OL27630278W/Scaling_People
+  - https://openlibrary.org/works/OL17078706W/Zero_to_One
+  - https://openlibrary.org/works/OL1822313W/Tuesdays_with_Morrie
+---

@@ -1,0 +1,155 @@
+#books{position:relative}
+.shelfHeading{display:flex;align-items:center;justify-content:space-between;margin:16px 0 22px;min-height:44px}
+.shelfHeading h2{margin:0}
+.shelfHeading .controls{margin:0 -9px 0 0;gap:0}
+.shelfViewport{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;padding-bottom:12px;margin-inline:-2%;
+  mask-image:linear-gradient(to right,var(--left-edge,#000),#000 20px,#000 calc(100% - 20px),var(--right-edge,#000))}
+.shelfViewport[data-left=true]{--left-edge:transparent}
+.shelfViewport[data-right=true]{--right-edge:transparent}
+.shelfViewport::-webkit-scrollbar{display:none}
+.modelShelf{position:relative;min-width:780px;filter:drop-shadow(6px 10px 7px #24160d24)}
+.modelShelf canvas{display:block;width:100%;height:auto;aspect-ratio:520/108}
+.modelShelf:not(.live){background:url("/bookcase.webp") center / contain no-repeat}
+.modelShelf:not(.live) canvas{visibility:hidden}
+.modelShelf button{position:absolute;transform:translate(-50%,-50%);border-radius:2px}
+.modelShelf button:is(:focus-visible,:hover){outline:2px solid var(--blue);outline-offset:1px;box-shadow:0 0 0 4px var(--paper)}
+.modelShelf.live button{pointer-events:none}
+.modelShelf button.teddy{pointer-events:auto;border-radius:40%;color:var(--blue)}
+.modelShelf .teddy:hover:not(:focus-visible){outline:0;box-shadow:none}
+.teddy svg{position:absolute;width:22%;top:10%;right:5%;transform:rotate(12deg);transform-origin:50% 90%;transition:transform .25s ease}
+.teddy:is(:hover,:focus-visible) svg{transform:translateY(-2px) rotate(-4deg) scale(1.1)}
+.focusedBook{display:none;position:absolute;transform:translateY(-13px);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font:14px/18px var(--serif)}
+.shelfViewport:has(button:focus-visible)+.focusedBook{display:block}
+@media(max-width:760px){
+  .shelfHeading{margin:12px 0 14px}
+  .shelfHeading h2{font-size:clamp(30px,8.8vw,50px)}
+}
+.spine{display:flex;align-items:center;justify-content:space-between;padding:0 6px;max-width:100%;border-radius:2px 4px 3px 2px;
+ font: bold 12px Georgia;box-shadow:inset 0 1px 1px #fff6,inset 0 -2px 3px #0004,1px 2px 3px #21130850;
+ background-image:linear-gradient(90deg,#0003,transparent 3%,#ffffff12 6%,transparent 8% 95%,#0002);
+ transition:transform .2s;position:relative}
+.spine span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.spine b{font:10px Georgia}
+.pickRow:nth-child(even) .spine{left:3px}
+.jacket9,.jacket6{text-transform:uppercase;letter-spacing:3px}
+.jacket0,.jacket3,.jacket7,.jacket4{font-family:Arial,sans-serif}
+.jacket10{background-image:linear-gradient(100deg,#cf4232,#ffc045)}
+.jacket8,.jacket2{font-style:italic}
+.spine:hover,.spine:focus-visible{transform:translateX(4px) scale(1.04);z-index:2}
+.guestBooks:not(:empty){margin-top:38px}
+@keyframes shelve{from{transform:translateY(-30px) rotate(5deg);opacity:0}}
+
+.pickNotice{color:#52544e;font-size:14px;overflow-wrap:anywhere}
+.pickNotice:not(:empty){margin-top:6px}
+.shelf{width:320px;max-width:100%;max-height:260px;overflow:auto;padding:12px 10px 0;border-bottom:8px solid #503628}
+.pickRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pickRow .spine{min-width:0}
+.pickRow .managePick{font-size:12px;padding:4px 1px}
+.managePick{color:#6e635e}
+.managePick:is(:hover,:focus-visible){color:#932f20;text-decoration:underline}
+.srOnly{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+
+html:has(#books dialog[open]){overflow:hidden}
+#books dialog{
+  --paper:#faf9f4;
+  --muted:#666760;
+  --pad:clamp(20px,5vw,32px);
+  padding:0;margin:auto;width:min(480px,calc(100vw - 28px));max-width:none;
+  max-height:calc(100dvh - 24px);border:0;border-radius:10px;
+  background:var(--paper);color:inherit;box-shadow:0 16px 70px #17150c26,0 1px 4px #17150c17;
+  overscroll-behavior:contain;
+}
+#books dialog::backdrop{background:#191a1861;backdrop-filter:blur(4px)}
+.bookCard{padding:var(--pad);position:relative;overflow-wrap:anywhere}
+.bookCard button,.bookCard a{display:inline-flex;align-items:center;justify-content:center;gap:7px;font:15px Arial,sans-serif}
+.bookCard a,.bookCard .pickBack{color:var(--blue)}
+.bookCard button:disabled{cursor:default;opacity:.5}
+.bookCard :is(button,a):focus-visible,.invite:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.bookCard .closeBook{position:absolute;top:calc(var(--pad) - 2px);right:calc(var(--pad) - 11px);width:44px;height:44px;border-radius:50%}
+.closeBook:hover{background:#234cde0b}
+.bookCard h3{display:block;font:normal clamp(25px,7.55vw,40px)/1.08 Georgia,serif;letter-spacing:-.052em;margin:0;padding-right:32px}
+.bookCard [role=alert]{color:#913621;font-size:14px;line-height:1.35}
+.bookCard [role=alert]:not(:empty){margin:8px 0}
+.bookDetail h3{margin:12px 0 14px}
+.bookDetail p{font-size:16px;line-height:1.45}
+.pickPanel{display:flex;flex-direction:column;height:min(395px,calc(100dvh - 2 * var(--pad) - 28px));min-height:286px}
+.pickSearch{display:flex;align-items:center;gap:10px;margin-top:20px;border-bottom:1px solid #a4a59c;color:var(--muted)}
+.pickSearch:focus-within{border-color:var(--blue);color:var(--blue)}
+.pickSearch input{min-width:0;flex:1;font:16px Arial,sans-serif;padding:0;height:48px;color:#20211e;background:none;border:none;outline:none}
+.pickSearch input::placeholder{color:#72736e}
+.pickSearch button{color:var(--blue);min-height:44px}
+.pickSearch button:enabled:hover{color:#132d90}
+.pickBody,.chosenBook{flex:1;min-height:0;display:grid;overflow:auto;overscroll-behavior:contain}
+.pickBody:focus{outline:none}
+.pickHint{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;text-align:center;color:var(--muted);font:italic 18px/1.35 Georgia,serif}
+.pickHint:has(.srOnly){position:absolute}
+.reader{width:148px;max-height:14dvh}
+.matches{display:grid;grid-template-rows:repeat(3,minmax(68px,1fr))}
+.bookCard .matches button{
+  display:grid;grid-template-columns:34px minmax(0,1fr) 16px;gap:15px;
+  text-align:left;width:100%;font-size:14px;line-height:1.35;color:var(--muted);
+}
+.matches button+button{border-top:1px solid #e6e5dc}
+.matches strong,.chosenBook strong{display:block;color:#21221f;font:normal 20px/1.15 Georgia,serif;letter-spacing:-.02em}
+.matches strong,.matches button>span:nth-child(2)>span{display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;-webkit-line-clamp:1}
+.matches strong{font-size:19px;-webkit-line-clamp:2}
+.matches button>svg{color:#83847e}
+.matches button:is(:focus-visible,:hover) :is(strong,svg){color:var(--blue)}
+.bookCard .matches button:focus-visible{outline-offset:-2px}
+.pickCover{display:grid;place-items:center;position:relative;background:#e0e4f1;color:var(--blue);width:34px;aspect-ratio:2/3;border-radius:2px 3px 3px 2px;box-shadow:0 1px 3px #29221f26;overflow:hidden}
+.pickCover::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0001,#fff3 4%,#0002 7%,transparent 10%)}
+.pickCover img{position:absolute;width:100%;height:100%;object-fit:cover}
+.pickFoot,.pickActions{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line)}
+.pickFoot{padding-top:10px;flex:none;margin-bottom:-10px;min-height:54px}
+.pickFoot a,.pickPages{color:var(--muted);font-size:13px}
+.pickFoot a{gap:3px}
+.pickFoot a:hover{color:var(--blue)}
+.pickPages{display:flex;align-items:center;font:12px monospace;margin-right:-12px}
+.pickPages button{width:44px;height:44px}
+.pickReview{flex:1;min-height:0;display:flex;flex-direction:column}
+.pickReview .pickBack{align-self:flex-start;font-size:14px;min-height:44px}
+.chosenBook{align-content:safe center;justify-items:center;gap:4px;text-align:center;font-size:15px;color:var(--muted);padding:8px 0}
+.chosenBook strong{font-size:24px}
+.chosenBook .pickCover{width:clamp(44px,10dvh,78px);margin-bottom:10px}
+.pickActions{padding-top:18px}
+.pickActions span{font-size:13px;line-height:1.4;color:var(--muted);max-width:26ch}
+.pickActions button{min-height:44px}
+.bookCard .pickPrimary{background:var(--blue);color:white;padding:0 18px;border-radius:5px}
+.bookCard .destructive{background:#973b2c}
+.pickPrimary:enabled:hover{filter:brightness(.87)}
+@media(max-width:450px){
+  .bookCard .closeBook{top:calc(var(--pad) - 7px)}
+  .pickSearch{margin-top:14px;gap:8px}
+  .bookCard .matches button{gap:11px}
+  .pickReview .pickActions{flex-direction:column;align-items:stretch}
+  .pickActions span{max-width:none}
+}
+@media(max-height:540px){
+  #books dialog{--pad:18px}
+  .bookCard h3{font-size:26px}
+  .bookCard .closeBook{top:calc(var(--pad) - 7px)}
+  .pickSearch{margin-top:6px}
+  .reader,.chosenBook .pickCover{display:none}
+  .pickActions{padding-top:8px}
+  .pickFoot{padding-top:0;min-height:44px}
+  .matches{grid-template-rows:repeat(3,minmax(55px,1fr))}
+  .matches strong{font-size:17px;-webkit-line-clamp:1}
+  .matches .pickCover{width:28px}
+}
+@media(prefers-reduced-motion:no-preference){
+  .bookReveal, #books dialog[open]{animation:bookReveal .18s ease-out}
+  @keyframes bookReveal{from{opacity:0;transform:translateY(4px)}}
+  .guestBooks .pickRow:first-child{animation:shelve .45s ease-out}
+}
+.detailCover{float:left;margin:12px 18px 12px 0;width:22%;max-height:132px;object-fit:contain}
+.bookDetail .pickActions{clear:both}
+.moreBooks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:16px}
+.moreBooks button{font:17px var(--serif);text-decoration:underline;text-underline-offset:4px}
+.modelShelf.textShelf{background:none}
+.textShelf::before{content:"";position:absolute;inset:6% 2% 8%;border-block:8px solid #513627;background:repeating-linear-gradient(90deg,#513627 0 1%,transparent 1% 19.8%)}
+.textShelf button:not(.teddy){background:#263743;color:var(--paper);border:1px solid var(--paper);font:11px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.textShelf button:nth-child(even):not(.teddy){background:#894e38}
+.textShelf button span{display:block;overflow:hidden;text-overflow:ellipsis}
+.textShelf button{container-type:size}
+@container (aspect-ratio < 1){.textShelf button span{writing-mode:vertical-rl;height:100%;margin:auto}}
+.textShelf .teddy{background:url(/bookcase.webp) center 56.25% / 812.5% auto no-repeat}

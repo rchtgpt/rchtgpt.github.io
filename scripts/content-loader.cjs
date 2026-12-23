@@ -1,0 +1,39 @@
+const fs=require("node:fs")
+const path=require("node:path")
+const {parse}=require("yaml")
+
+function frontmatter(source){
+  const parts=source.replaceAll("\r\n","\n").match(/^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)([\s\S]*)$/)
+  if(!parts)throw Error("Expected Markdown with YAML between two --- lines")
+  return {...parse(parts[1]),body:parts[2].trim()}
+}
+
+// Validate against the same fields used by the editor before exporting pages.
+function validate(data,fields,location){
+  for(const field of fields){
+    const key=field.name
+    const label=location+"."+key
+    if(field.list){
+      data[key]??=[]
+      if(!Array.isArray(data[key]))throw Error(label+" must be a list")
+      data[key].forEach((item,i)=>validate(item,field.fields,label+"["+i+"]"))
+      continue
+    }
+    const value=data[key]
+    if(!value&&!field.required){data[key]="";continue}
+    if(typeof value!=="string"||!value.trim())throw Error(label+" needs text")
+    if(key==="url"&&!/^https?:\/\/[^\s]+$/i.test(value))throw Error(label+" needs an http or https URL")
+    if(field.type==="image"&&!/^\/(?!\/)/.test(value))throw Error(label+" needs a local image path beginning with /")
+  }
+}
+
+module.exports=function(source){
+  const config=path.resolve(this.rootContext,".pages.yml")
+  this.addDependency(config)
+  const file=path.relative(this.rootContext,this.resourcePath).split(path.sep).join("/")
+  const editor=parse(fs.readFileSync(config,"utf8")).content.find(entry=>entry.path===file)
+  const data=frontmatter(source)
+  validate(data,editor.fields,file)
+  return "export default "+JSON.stringify(data)
+}
+module.exports.frontmatter=frontmatter

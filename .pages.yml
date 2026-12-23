@@ -1,0 +1,95 @@
+media:
+  input: public
+  output: /
+content:
+  - name: home
+    label: Homepage
+    type: file
+    path: content/home.md
+    fields:
+      - {name: location, label: Location, type: string}
+      - {name: greeting, label: Greeting, type: string}
+      - {name: name, label: Highlighted name, type: string}
+      - {name: intro, label: Introduction, type: text}
+      - {name: current, label: Current role, type: text, description: "Use [company](https://example.com) for a link."}
+      - {name: scroll, label: Scroll link, type: string}
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.md
+    fields:
+      - {name: label, label: Section label, type: string}
+      - {name: heading, label: Heading, type: string, description: "Wrap highlighted words in *asterisks*."}
+      - name: projects
+        label: Projects in display order
+        type: object
+        list: true
+        fields:
+          - {name: name, label: Project name, type: string, required: true}
+          - {name: description, label: Description, type: text, required: true}
+          - {name: image, label: Thumbnail, type: image, required: true}
+          - {name: url, label: Project URL, type: string, required: true}
+          - {name: background, label: Optional background color, type: string, description: "For example #fec20b"}
+  - name: about
+    label: About and photos
+    type: file
+    path: content/about.md
+    fields:
+      - {name: label, label: Section label, type: string}
+      - {name: heading, label: Heading, type: string, description: "Wrap highlighted words in *asterisks*."}
+      - name: body
+        label: Biography
+        type: text
+        description: "Separate paragraphs with a blank line. Write links as [label](https://example.com)."
+      - name: photos
+        label: Photo album
+        type: object
+        list: true
+        fields:
+          - {name: image, label: Photo, type: image, required: true}
+          - {name: alt, label: Description, type: string, required: true}
+  - name: site
+    label: Navigation, footer and search previews
+    type: file
+    path: content/site.md
+    fields:
+      - {name: title, label: Page title, type: string}
+      - {name: description, label: Search description, type: text}
+      - {name: owner, label: Full name, type: string}
+      - {name: logo, label: Initials, type: string}
+      - {name: projectsNav, label: Projects link, type: string}
+      - {name: aboutNav, label: About link, type: string}
+      - {name: booksNav, label: Books link, type: string}
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - {name: name, label: Link label, type: string, required: true}
+          - {name: url, label: Profile URL, type: string, required: true}
+      - {name: back, label: Back to top link, type: string}
+      - {name: copyright, label: Copyright, type: string}
+  - name: bookshelf
+    label: Bookshelf and recommendation text
+    type: file
+    path: content/bookshelf.md
+    fields:
+      - {name: label, label: Section label, type: string}
+      - {name: heading, label: Heading, type: string}
+      - {name: invite, label: Recommendation link, type: string}
+      - {name: visitors, label: Visitor shelf label, type: string}
+      - {name: dialog, label: Dialog heading, type: string}
+      - {name: prompt, label: Reading prompt, type: string}
+      - {name: placeholder, label: Search placeholder, type: string}
+      - {name: privacy, label: Privacy note, type: text}
+  - name: shelf
+    label: My bookshelf
+    type: file
+    path: content/books.md
+    format: yaml-frontmatter
+    fields:
+      - name: books
+        label: Open Library links
+        description: Paste a work or edition URL per entry. The first 16 appear on the wooden shelf.
+        type: string
+        list: true
