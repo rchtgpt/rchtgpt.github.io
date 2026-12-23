@@ -9,8 +9,10 @@
 .shelfViewport::-webkit-scrollbar{display:none}
 .modelShelf{position:relative;min-width:780px;filter:drop-shadow(6px 10px 7px #24160d24)}
 .modelShelf canvas{display:block;width:100%;height:auto}
-.modelShelf:not(.live){background:url("/bookcase.webp") center / contain no-repeat}
+.modelShelf:not(.live){background:url("/bookcase.webp") center bottom / 100% auto no-repeat}
 .modelShelf:not(.live) canvas{visibility:hidden}
+.modelShelf:not(.live) .topSpine{background:#284046;color:#f4d49a;box-shadow:0 -5px #ddd2b9,inset 0 1px #ffffff40;
+ font:bold 9px Georgia;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .modelShelf button{position:absolute;transform:translate(-50%,-50%);border-radius:2px}
 .modelShelf button:is(:focus-visible,:hover){outline:2px solid var(--blue);outline-offset:1px;box-shadow:0 0 0 4px var(--paper)}
 .modelShelf.live button{pointer-events:none}

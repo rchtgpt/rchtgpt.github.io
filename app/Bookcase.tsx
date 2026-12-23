@@ -6,15 +6,15 @@ import { original, rows, headroom, shelfHeight, type Book } from "./books"
 
 // Project the spines onto the resting view of the shelf. These buttons also
 // keep the still image interactive while Three.js loads or if WebGL is off.
-function targets(row: typeof rows[number]) {
+function targets(row: typeof rows[number],onTop=false) {
   return row.map(({book,x,y,width,height,upright})=>({
-    book, x:x+258.5, y:headroom+58-y, width:upright?height:width, height:upright?width:height
+    book, onTop, x:x+258.5, y:headroom+58-y, width:upright?height:width, height:upright?width:height
   }))
 }
 const items = [
   ...targets(rows[0]), ...targets(rows[1]).reverse(),
-  {book:undefined, x:260, y:headroom+56, width:64, height:78},
-  ...targets(rows[2]), ...rows.slice(3).flatMap(targets)
+  {book:undefined, onTop:false, x:260, y:headroom+56, width:64, height:78},
+  ...targets(rows[2]), ...rows.slice(3).flatMap(row=>targets(row,true))
 ]
 
 export default function Bookcase({open}:{open:(book?:Book)=>void}) {
@@ -43,17 +43,46 @@ export default function Bookcase({open}:{open:(book?:Book)=>void}) {
 
   useEffect(()=>{
     let stopped=false, dispose:(()=>void)|undefined
+    let timer=0
+    const touch=matchMedia("(pointer: coarse)").matches
+    // Texture generation and shader compilation can block a swipe. Keep
+    // the interactive still available until touch scrolling has settled.
+    let loading=false
+    let mount:typeof import("./model").mount|undefined
+    function schedule(){
+      clearTimeout(timer)
+      timer=window.setTimeout(load,touch?220:0)
+    }
+    async function load(){
+      if(stopped || loading || !canvas.current)return
+      try{
+        if(!mount){
+          loading=true
+          mount=(await import("./model")).mount
+          loading=false
+          if(stopped || !canvas.current)return
+          // A new swipe may have started during the import.
+          if(touch){schedule();return}
+        }
+        dispose=mount(canvas.current,open)
+        setReady(true)
+      }catch{ /* Keep the accessible still view. */ }
+      window.removeEventListener("scroll",schedule)
+    }
     const observer=new IntersectionObserver(([entry])=>{
       if(!entry.isIntersecting)return
       observer.disconnect()
-      import("./model").then(({mount})=>{
-        if(stopped || !canvas.current)return
-        dispose=mount(canvas.current,open)
-        setReady(true)
-      }).catch(()=>{ /* Keep the accessible still view. */ })
+      if(touch)window.addEventListener("scroll",schedule,{passive:true})
+      schedule()
     },{rootMargin:"600px"})
     observer.observe(viewport.current!)
-    return ()=>{stopped=true;observer.disconnect();dispose?.()}
+    return ()=>{
+      stopped=true
+      clearTimeout(timer)
+      window.removeEventListener("scroll",schedule)
+      observer.disconnect()
+      dispose?.()
+    }
   },[open])
 
   function pan(direction:number){
@@ -84,16 +113,16 @@ export default function Bookcase({open}:{open:(book?:Book)=>void}) {
     </div>
     <div className="shelfViewport" ref={viewport} tabIndex={-1} data-left={edges.left} data-right={edges.right}>
       <div style={{"--case-top":(headroom+7)/shelfHeight*100+"%", "--case-bottom":8/shelfHeight*100+"%"} as React.CSSProperties}
-        className={"modelShelf"+(ready?" live":original&&!headroom?"":" textShelf")}>
+        className={"modelShelf"+(ready?" live":original?"":" textShelf")}>
         <canvas ref={canvas} aria-hidden="true" width={520} height={shelfHeight} style={{aspectRatio:"520/"+shelfHeight}}/>
         <div role="toolbar" aria-label="My bookshelf. Use left and right arrows to browse." onKeyDown={browse}>
-          {items.map(({book,x,y,width,height},i)=>
-            <button key={book?.work_id??"teddy"} className={book?undefined:"teddy"}
+          {items.map(({book,onTop,x,y,width,height},i)=>
+            <button key={book?.work_id??"teddy"} className={!book?"teddy":onTop?"topSpine":undefined}
               aria-label={book?.title??("Teddy bear, "+shelf.invite)}
               tabIndex={active===i?0:-1} onFocus={()=>setActive(i)} onClick={()=>open(book)}
               title={book?.title??shelf.invite} aria-haspopup="dialog"
               style={{left:x/520*100+"%",top:y/shelfHeight*100+"%",width:width/520*100+"%",height:height/shelfHeight*100+"%"}}>
-              {book&&(headroom>0||!original)&&!ready&&<span>{book.title}</span>}
+              {book&&(onTop||!original)&&!ready&&<span>{book.title}</span>}
               {!book&&<svg aria-hidden="true" viewBox="0 0 22 30" fill="none" stroke="currentColor" strokeLinecap="round">
                 <path d="M4 8C4 1 18 0 18 8.4c0 6.5-7.7 5.4-7.7 11" strokeWidth="3.2"/>
                 <circle cx="10" cy="26" r="2.1" fill="currentColor" stroke="none"/>

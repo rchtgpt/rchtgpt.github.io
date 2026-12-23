@@ -25,15 +25,25 @@ function LittleRachit(){
   </g>
 }
 
+const sections=["projects","about","books","outro"]
+const clamp=(n:number,limit:number)=>Math.min(limit,Math.max(0,n))
+
 export default function Tour(){
-  const svg=useRef<SVGSVGElement>(null)
+  const tour=useRef<HTMLDivElement>(null)
   useLayoutEffect(()=>{
-    const root=svg.current!, main=root.parentElement!
-    const path=root.querySelector('path')!, actor=root.querySelector('g')!
-    const motion=matchMedia('(prefers-reduced-motion: reduce)')
-    let length=0, walkSize=1, size=1, frame=0, idle=0
-    let stops:number[]=[]
-    // Use measured anchors so wrapping, resizing and font loading keep the route aligned.
+    const root=tour.current!, main=root.parentElement!
+    const actor=root.querySelector<SVGSVGElement>(".walker")!
+    const paths=Array.from(root.querySelectorAll<SVGPathElement>(".trail path"))
+    const motion=matchMedia("(prefers-reduced-motion: reduce)")
+    let size=1,walkSize=1,narrow=false,frame=0,previous=0,position=0
+    let beats:number[]=[],times:number[]=[],lengths:number[]=[],offsets:number[]=[]
+
+    function updateTimes(){
+      const max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
+      times=[0,...beats,max]
+      for(let i=times.length-2;i>0;i--)times[i]=Math.min(times[i],times[i+1]*.92)
+    }
+
     function measure(){
       const box=main.getBoundingClientRect(), w=box.width
       function point(id:string){
@@ -41,14 +51,13 @@ export default function Tour(){
         return [b.left-box.left+b.width/2,b.top-box.top]
       }
       const [x,y]=point("period"), [finish,bottom]=point("roof")
-      const narrow=innerWidth<=760
+      const tops=sections.map(id=>point(id)[1])
+      narrow=innerWidth<=760
       size=Math.max(.44,Math.min(.92,document.getElementById("period")!.offsetHeight/24))
-      // Fit the walking pose inside the regular phone margins.
       const margin=document.getElementById("projects")!.getBoundingClientRect().left-box.left
       const rail=narrow?margin*.42:Math.max(48,w*.05), bend=narrow?margin*.08:rail*.56
       walkSize=narrow?Math.min(size,margin/76):size
-      const first=point("projects")[1]-35
-      // Clear the actual lines of text, including when the intro wraps on a phone.
+      const first=tops[0]-(narrow?55:35)
       const range=document.createRange()
       const lines=Array.from(main.querySelectorAll(".intro p"),p=>{
         range.selectNodeContents(p)
@@ -57,64 +66,126 @@ export default function Tour(){
       const right=Math.max(...lines.map(r=>r.right-box.left))
       const edge=Math.min(w+box.left-40*walkSize,Math.max(x+80*size,right+56*size))
       const above=lines[0].top-box.top, below=lines[lines.length-1].bottom-box.top
-      let d=`M${x} ${y} C${x+(edge-x)*.72} ${y+8} ${edge} ${above-36} ${edge} ${above+10}`
-      d+=` C${edge} ${below+68*size} ${edge} ${first} ${x*.7} ${first}`
-      d+=' C'+x*.45+' '+first+' '+rail+' '+(first-65*size)+' '+rail+' '+(first+35)
-      path.setAttribute('d',d)
-      stops=[path.getTotalLength()]
-      let last=first+35
-      for(const id of ['about','books','outro']){
-        const next=point(id)[1]-(id==="outro"?84:0), gap=next-last
-        d+=' c'+(-bend)+' '+gap*.3+' '+(bend*2)+' '+gap*.63+' 0 '+gap
-        d+=' c'+(-bend*1.5)+' 40 '+bend+' 40 '+bend+' 0 s'+(-bend*2)+' -10 '+(-bend)+' 55'
-        last=next+55
-        path.setAttribute("d",d)
-        stops.push(path.getTotalLength())
+      let intro=`M${x} ${y} C${x+(edge-x)*.72} ${y+8} ${edge} ${above-36} ${edge} ${above+10}
+        C${edge} ${below+68*size} ${edge} ${first} ${x*.7} ${first}`
+      if(narrow){
+        intro+=` c-80 0 -112 30 -80 30 c42 0 25 -50 -30 -45
+          C${x*.24} ${first-10} ${rail} ${first-14} ${rail} ${tops[0]}`
+      }else{
+        intro+=` C${x*.45} ${first} ${rail} ${first-65*size} ${rail} ${tops[0]}`
       }
-      // Cross above the skyline, then land on the rooftop.
-      d+=` C${rail+24} ${last+65} ${finish-128*size} ${last-106*size} ${finish} ${bottom}`
-      path.setAttribute('d',d)
-      length=path.getTotalLength()
-      path.style.strokeDasharray=String(length)
+      const curves=[intro]
+      let last=tops[0]
+      for(let i=1;i<tops.length;i++){
+        const top=tops[i]
+        const next=top-(narrow?85:i===3?84:0), gap=next-last
+        const line=`M${rail} ${last} c${-bend} ${gap*.3} ${bend*2} ${gap*.63} 0 ${gap}`
+        if(narrow){
+          // Swing into the 100px of whitespace above each heading, then
+          // return to the margin before the next line of text.
+          const k=Math.min(1.35,w/410)*[1,1,1.24,.85][i]
+          curves.push(line+` c0 28 ${54*k} 52 ${97*k} 49
+            c${57*k} -4 ${55*k} -34 ${27*k} -34
+            c${-35*k} 0 ${-18*k} 53 ${-66*k} 53
+            c${-36*k} 0 ${-58*k} 1 ${-58*k} 26`)
+          last=next+94
+        }else{
+          curves.push(line+` c${-bend*1.5} 40 ${bend} 40 ${bend} 0 s${-bend*2} -10 ${-bend} 55`)
+          last=next+55
+        }
+      }
+      const rise=narrow?44:106*size
+      curves.push(`M${rail} ${last} C${rail+24} ${last+(narrow?34:65)} ${finish-128*size} ${last-rise} ${finish} ${bottom}`)
+
+      // Keep each SVG as small as its own curve. Completed sections never
+      // need to be repainted as the next section is drawn.
+      paths.forEach((path,i)=>path.setAttribute("d",curves[i]))
+      const bounds=paths.map(path=>path.getBBox())
+      lengths=paths.map(path=>path.getTotalLength())
+      paths.forEach((path,i)=>{
+        const {x,y,width,height}=bounds[i], svg=path.ownerSVGElement!
+        svg.setAttribute("viewBox",`${x-2} ${y-2} ${width+4} ${height+4}`)
+        Object.assign(svg.style,{left:x-2+"px",top:y-2+"px",width:width+4+"px",height:height+4+"px"})
+        path.style.strokeDasharray=String(lengths[i])
+      })
+      offsets=[]
+      // A collapsing phone toolbar changes innerHeight during a swipe.
+      // Anchor the beats to the stable viewport and update only the finish.
+      const height=root.querySelector<HTMLElement>(".tourHeight")!.offsetHeight||innerHeight
+      beats=[height*(w>700 ? .58 : .52),...tops.slice(1).map(top=>top-height*.46)]
+      updateTimes()
+      position=motion.matches?0:clamp(scrollY,times[paths.length])
       paint()
     }
+
     function paint(){
-      frame=0
-      const max=Math.max(1,document.documentElement.scrollHeight-innerHeight)
-      const progress=Math.min(1,Math.max(0,scrollY/max))
-      // Follow the viewport vertically, with a dedicated beat for the opening jump.
-      const launch=Math.max(1,Math.min(max*.34,root.getBoundingClientRect().width>700?innerHeight*.58:innerHeight*.52))
-      const times=[0,launch,...['about','books','outro'].map(id=>document.getElementById(id)!.offsetTop-innerHeight*.46),max]
-      const distances=[0,...stops,length]
-      for(let i=times.length-2;i>0;i--) times[i]=Math.min(times[i],times[i+1]*.92)
-      let distance=0
-      for(let i=1;i<times.length;i++){
-        const fraction=Math.min(1,Math.max(0,(scrollY-times[i-1])/(times[i]-times[i-1])))
-        distance+=fraction*(distances[i]-distances[i-1])
+      const max=times[paths.length]
+      const scroll=motion.matches?0:position
+      let active=0
+      while(active<paths.length-1 && scroll>=times[active+1])active++
+      const fraction=clamp((scroll-times[active])/(times[active+1]-times[active]),1)
+      const distance=lengths[active]*fraction
+      // Read geometry before modifying any stroke or transform styles.
+      const p=paths[active].getPointAtLength(distance)
+      for(let i=0;i<paths.length;i++){
+        const offset=motion.matches||i<active?0:i===active?lengths[i]-distance:lengths[i]
+        if(offset!==offsets[i]){
+          paths[i].style.strokeDashoffset=String(offset)
+          offsets[i]=offset
+        }
       }
-      if(motion.matches)distance=0
-      const p=path.getPointAtLength(distance)
-      path.style.strokeDashoffset=String(motion.matches?0:length-distance)
-      const scale=size+(walkSize-size)*Math.min(1,distance/30,(length-distance)/30)
-      actor.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+scale+')')
-      root.classList.toggle('rest',distance<2||progress>=.999)
-      root.classList.toggle('wave',progress>=.995&&!motion.matches)
+      const scale=size+(walkSize-size)*Math.min(1,active===0?distance/30:1,
+        active===paths.length-1?offsets[active]/30:1)
+      actor.style.transform=`translate3d(${p.x}px,${p.y}px,0) scale(${scale})`
+      actor.classList.toggle("rest",(active===0&&distance<2)||scroll>=max*.999)
+      actor.classList.toggle("wave",scroll>=max*.995)
+    }
+
+    function tick(now:number){
+      const target=motion.matches?0:clamp(scrollY,times[paths.length])
+      // Interpolate short bursts of touch events, without queuing animations
+      // or letting the character fall far behind a fast flick.
+      const dt=previous?now-previous:16
+      const delta=target-position
+      const lag=narrow?Math.min(Math.abs(delta)*Math.exp(-dt/28),48):0
+      position=lag<.25?target:target-Math.sign(delta)*lag
+      paint()
+      if(position!==target||delta!==0){
+        previous=now
+        frame=requestAnimationFrame(tick)
+      }else{
+        previous=frame=0
+        actor.classList.remove("moving")
+      }
     }
     function scroll(){
-      if(!frame)frame=requestAnimationFrame(paint)
-      root.classList.add('moving')
-      clearTimeout(idle)
-      idle=window.setTimeout(()=>root.classList.remove('moving'),140)
+      if(frame||motion.matches)return
+      actor.classList.add("moving")
+      frame=requestAnimationFrame(tick)
+    }
+    function resize(){
+      updateTimes()
+      scroll()
     }
     const observer=new ResizeObserver(measure)
     observer.observe(main)
     measure()
-    addEventListener('scroll',scroll,{passive:true})
-    motion.addEventListener('change',measure)
-    return ()=>{observer.disconnect();removeEventListener('scroll',scroll);motion.removeEventListener('change',measure);cancelAnimationFrame(frame);clearTimeout(idle)}
+    addEventListener("resize",resize)
+    addEventListener("scroll",scroll,{passive:true})
+    motion.addEventListener("change",measure)
+    return ()=>{
+      observer.disconnect()
+      removeEventListener("resize",resize)
+      removeEventListener("scroll",scroll)
+      motion.removeEventListener("change",measure)
+      cancelAnimationFrame(frame)
+    }
   },[])
-  return <svg ref={svg} className="tour" aria-hidden="true">
-    <path stroke="#304ffd" strokeWidth="2" strokeLinecap="round" fill="none"/>
-    <g><LittleRachit/></g>
-  </svg>
+  return <div ref={tour} className="tour" aria-hidden="true">
+    <div className="tourHeight"/>
+    {[...sections,"roof"].map(id=><svg className="trail" key={id}>
+      <path stroke="#304ffd" strokeWidth="2" strokeLinecap="round" fill="none"/>
+    </svg>)}
+    <svg className="walker" viewBox="-42 -100 84 130" width="84" height="130"><LittleRachit/></svg>
+  </div>
 }

@@ -96,8 +96,11 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
 .controls button:disabled{opacity:.3;cursor:default}
 .controls svg{width:18px;stroke-width:1.7}
 
-.tour{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:3}
-.tour>g:not([transform]){visibility:hidden}
+.tour{position:absolute;inset:0;width:100%;height:100%;overflow:clip;pointer-events:none;z-index:3}
+.tourHeight{position:absolute;width:0;height:100svh}
+.trail{position:absolute;contain:strict}
+.walker{position:absolute;left:-42px;top:-100px;transform-origin:42px 100px;will-change:transform}
+.walker:not([style]){visibility:hidden}
 .tour .head{transform-origin:0 -44px;animation:look 6s infinite}
 .tour .arm{transform-origin:17px -32px}
 .tour .legs>g path{transform-box:fill-box;transform-origin:top}
@@ -129,6 +132,7 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
   .introEnd{margin-top:clamp(32px,6svh,54px);gap:16px}
   small,.location{font-size:11px}
   section{padding-bottom:100px}
+  #outro{padding-top:38px}
   h2{margin:12px 0 24px;font-size:clamp(36px,9vw,52px)}
   #about{display:block}
   #about h2{font-size:clamp(30px,10.6cqi,52px);margin-bottom:20px}
