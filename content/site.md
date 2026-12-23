@@ -1,8 +1,10 @@
 ---
-title: Rachit Gupta — Engineer in New York
-description: Rachit Gupta, a multidisciplinary developer in New York. Explore my projects, photographs, and bookshelf.
-logo: rg
+title: Rachit Gupta — Engineer based in New York
+description: >-
+  Rachit Gupta, a multidisciplinary developer in New York. Explore my projects
+  and bookshelf.
 owner: Rachit Gupta
+logo: rg
 projectsNav: Projects
 aboutNav: About
 booksNav: Books
