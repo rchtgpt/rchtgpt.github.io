@@ -1,6 +1,7 @@
 *{box-sizing:border-box}
 :root{
   color-scheme:only light;
+  background:#fff;
   --blue:#234cde;
   --line:#d8d7ce;
   --ink:#20211e;
@@ -34,6 +35,7 @@ header a,footer a{display:inline-flex;align-items:center;min-height:44px}
 .logo{font:bold 30px var(--serif);letter-spacing:-.065em;gap:3px;margin-left:-6px}
 .logo svg{transition:transform .38s ease}
 .logo:hover svg{transform:rotate(60deg)}
+.menuToggle{display:none}
 nav{gap:clamp(22px,2.6vw,36px);font-size:15px}
 nav a{position:relative}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:1px;background:var(--blue);transform-origin:left;transform:scaleX(0);transition:transform .2s}
@@ -111,8 +113,16 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
 }
 @media(max-width:760px){
-  header,footer,.intro,section{margin-inline:clamp(54px,16vw,80px) 6%}
-  header{padding-block:13px}
+  header,footer,.intro,section{margin-inline:clamp(24px,6vw,36px)}
+  header{padding-block:13px;flex-wrap:wrap}
+  .menuToggle{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px}
+  .menuToggle[aria-expanded=false]+nav{display:none}
+  header nav{flex-basis:100%;display:grid;gap:0;margin-top:12px;
+    border-top:1px solid var(--line);padding-top:6px;
+    font-size:17px}
+  header nav a{min-height:48px}
+  header nav a:hover{color:var(--blue)}
+  header nav a::after{display:none}
   nav,.social{gap:clamp(12px,4vw,22px);font-size:14px}
   .intro{padding-block:clamp(76px,13svh,130px) clamp(100px,14svh,140px)}
   h1{font-size:min(16.6cqi,90px);margin:24px 0 30px}

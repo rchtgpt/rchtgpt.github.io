@@ -6,8 +6,9 @@ import site from "../content/site.md"
 import Inline from "./Inline"
 import Shelf from "./Shelf"
 import Tour from "./Tour"
+import {flushSync} from "react-dom"
 import {useState, useEffect, useRef, type MouseEvent} from "react"
-import {ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Asterisk} from "lucide-react"
+import {ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Asterisk, Menu, X} from "lucide-react"
 
 const {photos}=about
 function Album(){
@@ -64,6 +65,34 @@ function navigate(event: MouseEvent<HTMLAnchorElement>) {
 }
 
 export default function Home(){
+  const [menuOpen,setMenuOpen]=useState(false)
+  const toggle=useRef<HTMLButtonElement>(null)
+  const header=useRef<HTMLElement>(null)
+  useEffect(()=>{
+    if(!menuOpen)return
+    function dismiss(event:Event){
+      if(!header.current?.contains(event.target as Node))setMenuOpen(false)
+    }
+    function escape(event:KeyboardEvent){
+      if(event.key==="Escape"){
+        setMenuOpen(false)
+        toggle.current?.focus()
+      }
+    }
+    document.addEventListener("pointerdown",dismiss)
+    document.addEventListener("focusin",dismiss)
+    document.addEventListener("keydown",escape)
+    return ()=>{
+      document.removeEventListener("pointerdown",dismiss)
+      document.removeEventListener("focusin",dismiss)
+      document.removeEventListener("keydown",escape)
+    }
+  },[menuOpen])
+  function followLink(event:MouseEvent<HTMLAnchorElement>){
+    if(menuOpen)flushSync(()=>setMenuOpen(false))
+    navigate(event)
+  }
+
   useEffect(() => {
     const previous = history.scrollRestoration
     history.scrollRestoration = "manual"
@@ -77,8 +106,18 @@ export default function Home(){
   }, [])
 
  return <main id="top" tabIndex={-1}>
-   <header><a className="logo" href="/" aria-label={site.owner+", home"} onClick={navigate}><Asterisk size={32} strokeWidth={3}/>{site.logo}</a>
-     <nav aria-label="Main"><a href="/projects" onClick={navigate}>{site.projectsNav}</a><a href="/about" onClick={navigate}>{site.aboutNav}</a><a href="/books" onClick={navigate}>{site.booksNav}</a></nav>
+   <header ref={header}>
+     <a className="logo" href="/" aria-label={site.owner+", home"} onClick={followLink}><Asterisk size={32} strokeWidth={3}/>{site.logo}</a>
+     <button ref={toggle} className="menuToggle" type="button" aria-controls="mainNav"
+       aria-label={menuOpen?"Close menu":"Open menu"} aria-expanded={menuOpen}
+       onClick={()=>setMenuOpen(open=>!open)}>
+       {menuOpen?<X aria-hidden="true"/>:<Menu aria-hidden="true"/>}
+     </button>
+     <nav id="mainNav" aria-label="Main">
+       <a href="/projects" onClick={followLink}>{site.projectsNav}</a>
+       <a href="/about" onClick={followLink}>{site.aboutNav}</a>
+       <a href="/books" onClick={followLink}>{site.booksNav}</a>
+     </nav>
    </header>
    <Tour/>
    <div className="intro">

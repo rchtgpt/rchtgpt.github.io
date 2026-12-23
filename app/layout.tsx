@@ -7,6 +7,7 @@ const preview = "https://rchtgpt.github.io/portfolio-preview.png"
 export const viewport = { colorScheme: "only light", themeColor: "#ffffff" }
 
 export const metadata = {
+  other: { "darkreader-lock": "" },
   title: site.title,
   description: site.description,
   openGraph: {

@@ -31,7 +31,7 @@ export default function Tour(){
     const root=svg.current!, main=root.parentElement!
     const path=root.querySelector('path')!, actor=root.querySelector('g')!
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
-    let length=0, size=1, frame=0, idle=0
+    let length=0, walkSize=1, size=1, frame=0, idle=0
     let stops:number[]=[]
     // Use measured anchors so wrapping, resizing and font loading keep the route aligned.
     function measure(){
@@ -43,7 +43,10 @@ export default function Tour(){
       const [x,y]=point("period"), [finish,bottom]=point("roof")
       const narrow=innerWidth<=760
       size=Math.max(.44,Math.min(.92,document.getElementById("period")!.offsetHeight/24))
-      const rail=narrow?27:Math.max(48,w*.05), bend=narrow?10:rail*.56
+      // Fit the walking pose inside the regular phone margins.
+      const margin=document.getElementById("projects")!.getBoundingClientRect().left-box.left
+      const rail=narrow?margin*.42:Math.max(48,w*.05), bend=narrow?margin*.08:rail*.56
+      walkSize=narrow?Math.min(size,margin/76):size
       const first=point("projects")[1]-35
       // Clear the actual lines of text, including when the intro wraps on a phone.
       const range=document.createRange()
@@ -52,7 +55,7 @@ export default function Tour(){
         return range.getBoundingClientRect()
       })
       const right=Math.max(...lines.map(r=>r.right-box.left))
-      const edge=Math.min(w+box.left-40*size,Math.max(x+80*size,right+56*size))
+      const edge=Math.min(w+box.left-40*walkSize,Math.max(x+80*size,right+56*size))
       const above=lines[0].top-box.top, below=lines[lines.length-1].bottom-box.top
       let d=`M${x} ${y} C${x+(edge-x)*.72} ${y+8} ${edge} ${above-36} ${edge} ${above+10}`
       d+=` C${edge} ${below+68*size} ${edge} ${first} ${x*.7} ${first}`
@@ -92,7 +95,8 @@ export default function Tour(){
       if(motion.matches)distance=0
       const p=path.getPointAtLength(distance)
       path.style.strokeDashoffset=String(motion.matches?0:length-distance)
-      actor.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+size+')')
+      const scale=size+(walkSize-size)*Math.min(1,distance/30,(length-distance)/30)
+      actor.setAttribute('transform','translate('+p.x+' '+p.y+') scale('+scale+')')
       root.classList.toggle('rest',distance<2||progress>=.999)
       root.classList.toggle('wave',progress>=.995&&!motion.matches)
     }
