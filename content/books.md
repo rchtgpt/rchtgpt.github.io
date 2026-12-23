@@ -16,4 +16,5 @@ books:
   - https://openlibrary.org/works/OL27630278W/Scaling_People
   - https://openlibrary.org/works/OL17078706W/Zero_to_One
   - https://openlibrary.org/works/OL1822313W/Tuesdays_with_Morrie
+  - https://openlibrary.org/works/OL15474046W/Just_Kids?edition=justkids0000smit
 ---
