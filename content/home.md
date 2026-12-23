@@ -1,8 +1,10 @@
 ---
 location: New York
 greeting: hey, i’m
-name: rachit
-intro: a multidisciplinary developer with a passion for making people’s lives easier
-current: Doing a lot of that as a Forward Deployed AI Engineer at [Palantir](https://www.palantir.com/) in New York.
-scroll: scroll, i’ll walk
+name: Rachit
+intro: A multidisciplinary developer with a passion for making people’s lives easier
+current: >-
+  Doing just that as a Forward Deployed AI Engineer at
+  [Palantir](https://www.palantir.com/) in New York.
+scroll: you scroll, i’ll walk
 ---
