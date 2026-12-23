@@ -1,9 +1,10 @@
 *{box-sizing:border-box}
 :root{
+  color-scheme:only light;
   --blue:#234cde;
   --line:#d8d7ce;
   --ink:#20211e;
-  --paper:#faf9f4;
+  --paper:#fff;
   --body:#4c4d49;
   --muted:#65665f;
   --serif:Georgia,"Times New Roman",serif;
