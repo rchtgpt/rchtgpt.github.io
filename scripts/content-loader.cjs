@@ -22,7 +22,7 @@ function validate(data,fields,location){
     const value=data[key]
     if(!value&&!field.required){data[key]="";continue}
     if(typeof value!=="string"||!value.trim())throw Error(label+" needs text")
-    if(key==="url"&&!/^https?:\/\/[^\s]+$/i.test(value))throw Error(label+" needs an http or https URL")
+    if((key==="url"||key==="extra")&&!/^https?:\/\/[^\s]+$/i.test(value))throw Error(label+" needs an http or https URL")
     if(field.type==="image"&&!/^\/(?!\/)/.test(value))throw Error(label+" needs a local image path beginning with /")
   }
 }
@@ -34,6 +34,13 @@ module.exports=function(source){
   const editor=parse(fs.readFileSync(config,"utf8")).content.find(entry=>entry.path===file)
   const data=frontmatter(source)
   validate(data,editor.fields,file)
+  if(editor.name==="projects"){
+    const seen=new Set()
+    for(const {slug} of data.projects){
+      if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||seen.has(slug))throw Error("Invalid or repeated project slug: "+slug)
+      seen.add(slug)
+    }
+  }
   return "export default "+JSON.stringify(data)
 }
 module.exports.frontmatter=frontmatter

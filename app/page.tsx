@@ -1,7 +1,7 @@
 "use client"
 import home from "../content/home.md"
 import about from "../content/about.md"
-import portfolio from "../content/projects.md"
+import {SelectedWork} from "./Projects"
 import site from "../content/site.md"
 import Inline from "./Inline"
 import Shelf from "./Shelf"
@@ -60,7 +60,7 @@ function navigate(event: MouseEvent<HTMLAnchorElement>) {
   if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
   event.preventDefault()
   const path = event.currentTarget.pathname
-  if (path !== location.pathname || location.hash) history.pushState(null, "", path)
+  if (path !== location.pathname || location.hash) history.pushState(null, "", path+location.search)
   scrollToSection(true)
 }
 
@@ -131,15 +131,7 @@ export default function Home(){
        </a>
      </div>
    </div>
-   <section id="projects" aria-labelledby="projectTitle" tabIndex={-1}>
-     <small>{portfolio.label}</small><h2 id="projectTitle"><Inline text={portfolio.heading}/></h2>
-     <div className="grid">
-     {portfolio.projects.map(({name,description,image,url,background})=><a key={url} href={url}>
-       <div className="cover" style={{backgroundColor:background}}>
-         <img loading="lazy" decoding="async" src={image} alt=""/>
-       </div>
-       <h3>{name}<ArrowUpRight/></h3><p>{description}</p></a>)}
-   </div></section>
+   <SelectedWork/>
    <section id="about" aria-labelledby="aboutTitle" tabIndex={-1}>
      <div>
        <small>{about.label}</small>

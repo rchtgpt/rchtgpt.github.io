@@ -1,0 +1,105 @@
+.workCard,.workActions,.workNav a,.archiveTools,.archiveFilters,.storyArt figcaption,.imageControls,.nextWork{display:flex;align-items:center}
+.workCard{gap:clamp(16px,3vw,45px);min-width:0}
+.workCard>svg,.nextWork>svg{margin-left:auto;flex:none;color:var(--blue);transition:transform .2s}
+.workCard:hover>svg,.nextWork:hover>svg{transform:translateX(4px)}
+.workList .workCard{padding:22px 0;border-bottom:1px solid var(--line)}
+.workList{border-top:1px solid var(--line)}
+.workCover{position:relative;flex:none;width:clamp(140px,19%,200px);aspect-ratio:1.5;overflow:hidden;border-radius:5px;background:#f5f4ef}
+.workCover img,.nextWork img{width:100%;height:100%;display:block;object-fit:contain}
+.workCover img{transition:transform .32s}
+@media(hover:hover){.workCard:hover img{transform:scale(1.035)}}
+.workLabel{min-width:0}
+.workLabel h3{font-size:clamp(26px,3vw,36px);margin:7px 0;overflow-wrap:anywhere}
+.workLabel small,.archiveCount,.storyArt figcaption,.imageControls{font:12px/1.4 ui-monospace,monospace;letter-spacing:.025em;color:var(--muted)}
+.workLabel p{font-size:16px;line-height:1.43;max-width:54ch}
+.workActions{margin-top:22px;gap:14px 30px;flex-wrap:wrap}
+.workTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
+.workTiles .workCard{display:grid;grid-template-columns:1fr auto;align-content:start;gap:14px 6px}
+.workTiles .workCover{grid-column:1/-1;width:100%;aspect-ratio:1.5}
+.workTiles h3{font-size:clamp(21px,2.1vw,29px);margin:5px 0 0}
+.workTiles svg{align-self:end;margin-bottom:4px}
+.workPage{max-width:1190px;padding:0 clamp(24px,7vw,86px) 65px}
+.workNav{margin:0}
+.workNav a:last-child{gap:8px;font-size:15px}
+.workBody{padding-top:clamp(46px,7vw,90px)}
+.workBody h1{white-space:normal;font-size:clamp(48px,7.4vw,96px);margin:18px 0 24px;letter-spacing:-.056em;text-wrap:balance;overflow-wrap:anywhere}
+.archiveTools{justify-content:space-between;flex-wrap:wrap;gap:14px;margin:32px 0}
+.archiveFilters{flex-wrap:wrap;gap:0 22px}
+.archiveFilters button{font-size:15px;min-height:44px}
+.archiveFilters button[aria-pressed=true]{color:var(--blue);text-decoration:underline;text-underline-offset:6px}
+.archiveTools label{display:flex;align-items:center;gap:9px;border-bottom:1px solid var(--line);min-height:44px}
+.archiveTools input{font:16px Arial;color:var(--ink);width:185px;border:0;background:transparent}
+.archiveCount{margin-bottom:16px}
+.imageChoices{display:flex;gap:8px;flex-wrap:wrap}
+.imageChoices button{height:48px;width:58px;padding:3px;border-radius:4px;border:1px solid transparent}
+.imageChoices img{object-fit:contain;width:100%;height:100%;display:block}
+.imageChoices button[aria-pressed=true]{border-color:var(--blue)}
+.storyArt figcaption>span{min-width:126px}
+
+.storyTitle>p{font-size:clamp(20px,2.4vw,28px);line-height:1.36;letter-spacing:-.032em;max-width:42ch;text-wrap:balance}
+.storyArt{margin:40px 0}
+.storyZoom{display:block;background:#f6f5f1;position:relative;width:100%;cursor:zoom-in;border-radius:7px;overflow:hidden}
+.storyZoom>img{width:100%;display:block;max-height:70svh;object-fit:contain}
+.storyZoom>span{display:grid;place-items:center;width:34px;height:34px;background:white;position:absolute;bottom:12px;right:12px;border-radius:50%;box-shadow:0 1px 6px #17120822}
+.storyArt figcaption{justify-content:space-between;gap:10px;flex-wrap:wrap}
+.storyArt figcaption:not(:empty){padding-top:6px;min-height:40px}
+.imageControls{gap:6px;white-space:nowrap}
+.imageControls button,.closeWork{width:44px;height:44px;display:grid;place-items:center;color:var(--blue)}
+.imageControls button:first-child{margin-left:-12px}
+.storyText{display:grid;grid-template-columns:1fr 2fr;gap:36px}
+.storyText p{font-size:clamp(17px,1.6vw,20px);line-height:1.62;letter-spacing:-.012em;color:var(--ink)}
+.storyText p+p{margin-top:1em}
+.storyText aside p{font-size:16px;margin:9px 0;color:var(--body)}
+.storyText aside a{display:inline-flex;align-items:center;gap:4px;min-height:44px;font-weight:500;color:var(--blue);margin-right:15px}
+.nextWork{margin-top:70px;border-top:1px solid var(--line);gap:22px;padding-top:24px}
+.nextWork img{width:110px;height:75px;border-radius:4px;background:#f5f4ef}
+.nextWork h2{font-size:clamp(23px,3vw,37px);margin:6px 0 0}
+.zoomWork{border:0;background:transparent;max-height:96dvh;max-width:96vw;padding:0}
+.zoomWork[open]{display:grid;justify-items:center}
+.zoomWork::backdrop{background:#fffefcf5}
+.zoomWork img{display:block;max-height:calc(94dvh - 90px);max-width:94vw;object-fit:contain}
+.closeWork{justify-self:end}
+@media(min-width:900px){
+  .splitStory .storyLayout{display:grid;grid-template-columns:1fr 1.25fr;gap:28px 6%;align-items:start}
+  .splitStory .storyArt{grid-area:1/2/3/3;position:sticky;top:35px;margin:0}
+  .splitStory h1{font-size:clamp(54px,5.3vw,74px)}
+  .splitStory .storyZoom>img{max-height:74vh}
+  .splitStory .storyText{display:flex;flex-direction:column-reverse;gap:28px}
+  .splitStory .storyText p{font-size:17px}
+  .splitStory .storyText aside{border-top:1px solid var(--line);padding-top:20px}
+}
+@media(max-width:899px){
+  .workTiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .storyText{display:block}
+  .storyText aside{margin-bottom:24px}
+  .splitStory .storyLayout{display:flex;flex-direction:column}
+  .splitStory .storyArt{order:-1;margin:0 0 30px;width:100%}
+  .splitStory .storyText{display:flex;flex-direction:column-reverse;margin-top:20px;gap:22px}
+  .splitStory .storyText aside{margin:0;border-top:1px solid var(--line);padding-top:20px}
+}
+@media(max-width:600px){
+  .workPage{padding-inline:6vw}
+  .workCard{gap:14px}
+  .workList .workCard{padding:16px 0}
+  .workCover{width:30%;aspect-ratio:1.5}
+  .workLabel small{font-size:10px}
+  .workLabel h3{font-size:23px;margin:4px 0}
+  .workLabel p{font-size:14px;line-height:1.35}
+  .workCard>svg{display:none}
+  .workActions{gap:10px 20px;margin-top:14px}
+  .workActions .action{font-size:18px}
+  .workTiles{gap:24px 14px}
+  .workTiles .workCard{gap:11px 0;display:block}
+  .workTiles .workCover{margin-bottom:11px;aspect-ratio:1.5}
+    .workTiles h3{font-size:21px}
+  .archiveFilters{gap:0 13px}
+  .archiveFilters button{font-size:14px}
+  .archiveTools{margin:18px 0 28px;gap:6px}
+  .archiveTools label,.archiveTools input{width:100%}
+  .storyArt{margin:26px 0}
+  .storyArt figcaption{font-size:11px;gap:0 8px}
+  .storyArt figcaption>span{flex:1;text-align:right}
+  .workBody h1{font-size:clamp(40px,12vw,57px);margin:15px 0 16px}
+  .nextWork{margin-top:45px;gap:13px}
+  .nextWork img{width:74px;height:52px}
+}

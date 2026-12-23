@@ -47,8 +47,8 @@ nav a:hover::after{transform:scaleX(1)}
 footer{border-top:1px solid var(--line);padding:14px 0 22px;font-size:14px;gap:32px}
 .social{gap:22px;font-weight:600}
 .social a,.back{gap:4px}
-footer svg,.grid svg{color:var(--blue);transition:transform .2s}
-.social a:hover svg,.grid a:hover svg{transform:translate(2px,-2px)}
+footer svg{color:var(--blue);transition:transform .2s}
+.social a:hover svg{transform:translate(2px,-2px)}
 .back:hover svg{transform:translateY(-3px)}
 .copyright{margin-left:auto;font-size:13px;color:var(--muted);white-space:nowrap}
 
@@ -66,16 +66,6 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
 .action{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--blue);font:italic 19px var(--serif);letter-spacing:-.015em}
 .circle{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid;transition:color .18s,background .18s}
 .action:is(:hover,:focus-visible) .circle{color:var(--paper);background:var(--blue);border-color:var(--blue)}
-
-/* Project index */
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px clamp(16px,1.65vw,24px)}
-.grid a{min-width:0;overflow-wrap:anywhere}
-.cover{display:grid;place-items:center;aspect-ratio:1.55;overflow:hidden;background:#eeede7;border-radius:5px;position:relative}
-.cover img{display:block;position:absolute;width:100%;height:100%;object-fit:contain;transition:transform .35s ease}
-.grid a:is(:hover,:focus-visible) img{transform:scale(1.045)}
-.grid h3{display:flex;align-items:center;gap:7px;font-size:clamp(22px,1.9vw,26px);letter-spacing:-.04em;margin:16px 0 7px}
-.grid h3 svg{width:17px;height:17px;flex:none;stroke-width:1.8}
-.grid p{font-size:14px;line-height:1.5}
 
 /* About and photo album */
 #about{display:grid;grid-template-columns:56% 38%;gap:6%;align-items:center}
@@ -112,9 +102,6 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
 @keyframes walk{from{transform:skewX(-26deg)}to{transform:skewX(26deg)}}
 @keyframes wave{from{transform:rotate(-60deg)}to{transform:rotate(-115deg)}}
 
-@media(max-width:1000px){
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 24px}
-}
 @media(max-width:760px){
   header,footer,.intro,section{margin-inline:clamp(24px,6vw,36px)}
   header{padding-block:13px;flex-wrap:wrap}
@@ -144,10 +131,6 @@ h1{font-size:min(14.3cqi,138px);line-height:1.02;letter-spacing:-.068em;margin:2
 @media(max-width:600px){
   .intro p{font-size:clamp(14px,5.8cqi,20px)}
   .intro p+p{font-size:clamp(14px,5cqi,17px);line-height:1.5}
-  .grid{grid-template-columns:minmax(0,1fr);gap:0;border-top:1px solid var(--line)}
-  .grid a{display:grid;grid-template-columns:30% minmax(0,1fr);gap:5px 15px;padding:18px 0;border-bottom:1px solid var(--line)}
-  .grid h3{margin:0;font-size:22px}
-  .grid .cover{grid-row:span 2;aspect-ratio:1.1;margin-top:3px}
   footer .social{flex-basis:100%}
 }
 @media(prefers-reduced-motion:reduce){

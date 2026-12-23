@@ -21,14 +21,28 @@ content:
       - {name: label, label: Section label, type: string}
       - {name: heading, label: Heading, type: string, description: "Wrap highlighted words in *asterisks*."}
       - name: projects
-        label: Projects in display order
+        label: Projects (first four appear on the homepage)
         type: object
         list: true
         fields:
+          - {name: slug, label: Page address, type: string, required: true, description: "Unique lowercase words with hyphens. Keep stable to preserve links."}
+          - {name: year, label: Year, type: string, required: true}
+          - {name: category, label: Category, type: select, options: {values: [Apps, Design, Tools, Research, Open source]}, required: true}
+          - {name: tools, label: Tools or context, type: string, required: true}
           - {name: name, label: Project name, type: string, required: true}
           - {name: description, label: Description, type: text, required: true}
           - {name: image, label: Thumbnail, type: image, required: true}
-          - {name: url, label: Project URL, type: string, required: true}
+          - {name: note, label: Caption or credit, type: string}
+          - {name: story, label: Background, type: text, required: true}
+          - {name: process, label: What I worked on, type: text, required: true}
+          - name: gallery
+            label: Additional images
+            type: object
+            list: true
+            fields:
+              - {name: image, label: Image, type: image, required: true}
+          - {name: url, label: Project URL, type: string}
+          - {name: extra, label: Additional link, type: string}
           - {name: background, label: Optional background color, type: string, description: "For example #fec20b"}
   - name: about
     label: About and photos

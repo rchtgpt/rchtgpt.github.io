@@ -12,7 +12,11 @@ declare module "*/home.md" {
   export default home
 }
 declare module "*/projects.md" {
-  const data:{label:string;heading:string;projects:{name:string;description:string;url:string;image:string;background?:string}[]}
+  const data:{label:string;heading:string;projects:{
+    slug:string; name:string; year:string; category:string; tools:string; description:string
+    image:string; background?:string; gallery:{image:string}[]
+    story:string; process:string; note?:string; url?:string; extra?:string
+  }[]}
   export default data
 }
 declare module "*/about.md" {

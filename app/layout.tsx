@@ -1,5 +1,6 @@
 import site from "../content/site.md"
 import "./globals.css"
+import "./projects.css"
 import { Analytics } from "@vercel/analytics/next"
 
 const preview = "https://rchtgpt.github.io/portfolio-preview.png"
