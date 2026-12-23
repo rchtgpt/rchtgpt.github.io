@@ -8,7 +8,7 @@
 .shelfViewport[data-right=true]{--right-edge:transparent}
 .shelfViewport::-webkit-scrollbar{display:none}
 .modelShelf{position:relative;min-width:780px;filter:drop-shadow(6px 10px 7px #24160d24)}
-.modelShelf canvas{display:block;width:100%;height:auto;aspect-ratio:520/108}
+.modelShelf canvas{display:block;width:100%;height:auto}
 .modelShelf:not(.live){background:url("/bookcase.webp") center / contain no-repeat}
 .modelShelf:not(.live) canvas{visibility:hidden}
 .modelShelf button{position:absolute;transform:translate(-50%,-50%);border-radius:2px}
@@ -146,7 +146,7 @@ html:has(#books dialog[open]){overflow:hidden}
 .moreBooks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:16px}
 .moreBooks button{font:17px var(--serif);text-decoration:underline;text-underline-offset:4px}
 .modelShelf.textShelf{background:none}
-.textShelf::before{content:"";position:absolute;inset:6% 2% 8%;border-block:8px solid #513627;background:repeating-linear-gradient(90deg,#513627 0 1%,transparent 1% 19.8%)}
+.textShelf::before{content:"";position:absolute;inset:var(--case-top) 2% var(--case-bottom);border-block:8px solid #513627;background:repeating-linear-gradient(90deg,#513627 0 1%,transparent 1% 19.8%)}
 .textShelf button:not(.teddy){background:#263743;color:var(--paper);border:1px solid var(--paper);font:11px var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .textShelf button:nth-child(even):not(.teddy){background:#894e38}
 .textShelf button span{display:block;overflow:hidden;text-overflow:ellipsis}

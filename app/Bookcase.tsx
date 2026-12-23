@@ -2,19 +2,19 @@ import shelf from "../content/bookshelf.md"
 import Inline from "./Inline"
 import { useEffect, useRef, useState, type KeyboardEvent } from "react"
 import { ArrowLeft, ArrowRight } from "lucide-react"
-import { original, rows, type Book } from "./books"
+import { original, rows, headroom, shelfHeight, type Book } from "./books"
 
 // Project the spines onto the resting view of the shelf. These buttons also
 // keep the still image interactive while Three.js loads or if WebGL is off.
 function targets(row: typeof rows[number]) {
   return row.map(({book,x,y,width,height,upright})=>({
-    book, x:x+258.5, y:58-y, width:upright?height:width, height:upright?width:height
+    book, x:x+258.5, y:headroom+58-y, width:upright?height:width, height:upright?width:height
   }))
 }
 const items = [
   ...targets(rows[0]), ...targets(rows[1]).reverse(),
-  {book:undefined, x:260, y:56, width:64, height:78},
-  ...targets(rows[2])
+  {book:undefined, x:260, y:headroom+56, width:64, height:78},
+  ...targets(rows[2]), ...rows.slice(3).flatMap(targets)
 ]
 
 export default function Bookcase({open}:{open:(book?:Book)=>void}) {
@@ -83,16 +83,17 @@ export default function Bookcase({open}:{open:(book?:Book)=>void}) {
       </div>}
     </div>
     <div className="shelfViewport" ref={viewport} tabIndex={-1} data-left={edges.left} data-right={edges.right}>
-      <div className={"modelShelf"+(ready?" live":original?"":" textShelf")}>
-        <canvas ref={canvas} aria-hidden="true" width={520} height={108}/>
+      <div style={{"--case-top":(headroom+7)/shelfHeight*100+"%", "--case-bottom":8/shelfHeight*100+"%"} as React.CSSProperties}
+        className={"modelShelf"+(ready?" live":original&&!headroom?"":" textShelf")}>
+        <canvas ref={canvas} aria-hidden="true" width={520} height={shelfHeight} style={{aspectRatio:"520/"+shelfHeight}}/>
         <div role="toolbar" aria-label="My bookshelf. Use left and right arrows to browse." onKeyDown={browse}>
           {items.map(({book,x,y,width,height},i)=>
-            <button key={book?.title??"teddy"} className={book?undefined:"teddy"}
+            <button key={book?.work_id??"teddy"} className={book?undefined:"teddy"}
               aria-label={book?.title??("Teddy bear, "+shelf.invite)}
               tabIndex={active===i?0:-1} onFocus={()=>setActive(i)} onClick={()=>open(book)}
               title={book?.title??shelf.invite} aria-haspopup="dialog"
-              style={{left:x/520*100+"%",top:y/108*100+"%",width:width/520*100+"%",height:height/108*100+"%"}}>
-              {book&&!original&&!ready&&<span>{book.title}</span>}
+              style={{left:x/520*100+"%",top:y/shelfHeight*100+"%",width:width/520*100+"%",height:height/shelfHeight*100+"%"}}>
+              {book&&(headroom>0||!original)&&!ready&&<span>{book.title}</span>}
               {!book&&<svg aria-hidden="true" viewBox="0 0 22 30" fill="none" stroke="currentColor" strokeLinecap="round">
                 <path d="M4 8C4 1 18 0 18 8.4c0 6.5-7.7 5.4-7.7 11" strokeWidth="3.2"/>
                 <circle cx="10" cy="26" r="2.1" fill="currentColor" stroke="none"/>

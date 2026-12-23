@@ -5,7 +5,7 @@ import BookSearch from "./BookSearch"
 import {isMine, listBooks, removePick, type PickedBook} from "./recommendations"
 import {useEffect,useState,useRef,useCallback} from "react"
 import {ArrowUpRight, Plus, X} from "lucide-react"
-import {collection,type Book} from "./books"
+import {capacity,collection,type Book} from "./books"
 import "./shelf.css"
 
 const jackets=[
@@ -86,7 +86,7 @@ export default function Shelf(){
   return <section id="books" tabIndex={-1} aria-labelledby="shelfTitle">
     <small>{shelf.label}</small>
     <Bookcase open={open}/>
-    {collection.length>16&&<div className="moreBooks">{collection.slice(16).map(b=>
+    {collection.length>capacity&&<div className="moreBooks">{collection.slice(capacity).map(b=>
       <button key={b.work_id} onClick={()=>open(b)}>{b.title}</button>)}</div>}
     <button ref={invite} className="action invite" onClick={()=>open()} aria-haspopup="dialog">
       <span className="circle"><Plus size={16} strokeWidth={1.7} aria-hidden="true"/></span>{shelf.invite}

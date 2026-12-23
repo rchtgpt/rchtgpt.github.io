@@ -1,18 +1,18 @@
 import * as T from 'three'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
-import {rows,type Book} from './books'
+import {rows,headroom,shelfHeight,type Book} from './books'
 
 export function mount(canvas:HTMLCanvasElement,open:(b?:Book)=>void){
  const context=canvas.getContext("webgl2",{antialias:true,alpha:true})
  if(!context)throw Error("WebGL unavailable")
  const renderer=new T.WebGLRenderer({canvas,context,antialias:true,alpha:true})
- renderer.setSize(2600,540,false)
+ renderer.setSize(2600,shelfHeight*5,false)
  renderer.shadowMap.enabled=true
  renderer.shadowMap.autoUpdate=false
  renderer.shadowMap.needsUpdate=true
  renderer.shadowMap.type=T.PCFSoftShadowMap
- const scene=new T.Scene(),cam=new T.OrthographicCamera(-260,260,54,-54,1,1600)
+ const scene=new T.Scene(),cam=new T.OrthographicCamera(-260,260,54+headroom,-54,1,1600)
  cam.position.set(0,0,800)
  const pm=new T.PMREMGenerator(renderer),room=new RoomEnvironment(),env=pm.fromScene(room)
  scene.environment=env.texture;scene.environmentIntensity=.43

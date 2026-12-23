@@ -90,6 +90,6 @@ content:
     fields:
       - name: books
         label: Open Library links
-        description: Paste a work or edition URL per entry. The first 16 appear on the wooden shelf.
+        description: Paste a work or edition URL per entry. The first 16 go inside the case and the next 25 stack on top.
         type: string
         list: true

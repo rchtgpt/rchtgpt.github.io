@@ -35,11 +35,17 @@ async function request(path: string, body: object, signal?: AbortSignal) {
   })
 }
 
+// Also cover the small window between Pages publishing and the database sync.
+function onShelf(book:Book) {
+  return collection.some(b=>b.work_id===book.work_id || keyFor(b.title)===keyFor(book.title))
+}
+
 export async function listBooks(signal: AbortSignal): Promise<PickedBook[]> {
   if (!connected && process.env.NODE_ENV === "development") return [...preview]
   const response = await request("/rest/v1/rpc/list_books", {}, signal)
   if (!response.ok) throw Error("Shelf unavailable")
-  return response.json()
+  const picks:PickedBook[]=await response.json()
+  return picks.filter(book=>!onShelf(book))
 }
 
 function previewPick({ title, author, work_id }: Match) {
@@ -54,6 +60,7 @@ function previewPick({ title, author, work_id }: Match) {
 }
 
 export async function recommend(choice: Match) {
+  if(onShelf(choice))return {error:"That book is already on the shelf."}
   const response = !connected && process.env.NODE_ENV === "development"
     ? previewPick(choice)
     : await request("/functions/v1/recommend-book", { work_id: choice.work_id })

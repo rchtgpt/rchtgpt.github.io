@@ -3,7 +3,17 @@ export {collection,original}
 export type Book = {title:string; author:string; work_id?:string; edition?:string; cover?:number|null}
 export const keyFor=(title:string)=>title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 
-// The renderer and the keyboard/touch targets share the same 520 × 108 layout.
+// The camera and accessible buttons use the same model coordinates.
+const stackSize=5
+const stacks=5
+export const capacity=16+stackSize*stacks
+const extra=collection.slice(16,capacity)
+const count=Math.ceil(extra.length/stackSize)
+const heights=[12,10,11,9,12]
+export const headroom=extra.length ? heights.slice(0,extra.length).reduce((a,b)=>a+b,0)+2 : 0
+export const shelfHeight=108+headroom
+const covers=['#284046','#e7a32d','#fbf7ed','#26242b','#916043']
+
 export const rows = [
   {
     books: collection.slice(0,6), center:-196, upright:true,
@@ -19,9 +29,14 @@ export const rows = [
     books:collection.slice(11,16), center:98, upright:true,
     colors:['#374333','#15242a','#916043','#356581','#fbf7ed'],
     sizes:[15,11,13,10,12]
-  }
-].map(({books,colors,sizes,center,upright})=>{
-  let cursor=upright ? center-sizes.slice(0,books.length).reduce((a,b)=>a+b,0)/2 : -38
+  },
+  ...Array.from({length:count},(_,i)=>({
+    books:extra.slice(i*stackSize,(i+1)*stackSize),
+    center:(i-(count-1)/2)*98, upright:false,
+    colors:heights.map((_,j)=>covers[(i*2+j)%covers.length]), sizes:heights
+  }))
+].map(({books,colors,sizes,center,upright},index)=>{
+  let cursor=upright ? center-sizes.slice(0,books.length).reduce((a,b)=>a+b,0)/2 : index>=3 ? 42 : -38
   const row=books.map((book,i)=>{
     const height=sizes[i], width=[62,55,66,58,63,60][i]
     const x=upright ? cursor+height/2 : center+Math.sin(i*14)*2

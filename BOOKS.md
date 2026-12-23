@@ -30,9 +30,18 @@ Anyone using the same browser profile can remove its own picks. Clearing
 site data loses that ability. If browser storage is blocked, removal only
 works until refresh. The owner can still moderate picks in Supabase.
 
-Keep reserved work IDs and title keys in sync with app/books.ts. This migration targets
-a fresh database. For older collections resolve each book to its work ID
-and resubmit through the function. Verify results before retiring old data.
+Apply the remaining migrations in order and deploy the sync-shelf function
+with the same Supabase project. The Pages workflow sends the SHA-256 digest
+of the built read-books.json after publication. The function downloads the list
+from https://rchtgpt.github.io/read-books.json and requires a matching digest
+before replacing the database snapshot. If the site moves, update the source
+URL in the function. No private database key goes into GitHub.
+If sync fails, rerun the latest deployment. The previous snapshot stays active.
+
+list_books hides picks matching the current shelf by Open Library work ID
+or normalized title. recommend_book applies the same check before insertion.
+Removing a book from the personal list makes its original visitor pick visible
+again if the visitor has not removed it.
 
 ## Editing the personal shelf
 
@@ -43,10 +52,10 @@ Use a /books/OL…M link for a specific edition. Reorder by moving lines.
 Do not add two editions of the same work.
 
 The first six entries stand on the left, the next five are stacked top to
-bottom, and the next five stand on the right. Extra books appear as links
-below the shelf. The original 16 have cached metadata in scripts/shelf-cache.json
+bottom, and the next five stand on the right. Up to 25 more books stack on top
+in groups of five. Books after 41 appear as links below the shelf. The original 16 have cached metadata in scripts/shelf-cache.json
 to preserve their spine titles. New links require curl and access to Open
-Library during the build. Missing cover images are optional. Changes to
+Library during the build. Missing cover images are optional. Extra stacks or changes to
 the first 16 switch the non-WebGL fallback to text spines so the old
 screenshot never links to different books.
 

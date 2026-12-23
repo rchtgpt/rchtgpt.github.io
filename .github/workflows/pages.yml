@@ -11,6 +11,8 @@ concurrency:
 
 jobs:
   build:
+    outputs:
+      digest: ${{ steps.manifest.outputs.digest }}
     runs-on: ubuntu-latest
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
@@ -29,6 +31,10 @@ jobs:
           [[ "$NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" == sb_publishable_* ]]
           pnpm build
           for page in index projects about books; do test -s "out/$page.html"; done
+      - id: manifest
+        run: |
+          test -s out/read-books.json
+          echo "digest=$(sha256sum out/read-books.json | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -44,3 +50,12 @@ jobs:
     steps:
       - id: pages
         uses: actions/deploy-pages@v4
+      - name: Sync published reading list
+        env:
+          DIGEST: ${{ needs.build.outputs.digest }}
+          API_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          API_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+        run: |
+          curl -fsS --retry 5 --retry-delay 6 --max-time 20 \
+            -H "apikey: $API_KEY" -H "x-shelf-sha256: $DIGEST" \
+            -X POST "$API_URL/functions/v1/sync-shelf"

@@ -1,2 +1,5 @@
 [functions.recommend-book]
 verify_jwt = false
+
+[functions.sync-shelf]
+verify_jwt = false
