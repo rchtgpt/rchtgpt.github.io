@@ -287,7 +287,12 @@ projects:
     tools: Python · PyPI
     name: rename-dirs
     description: A batch rename tool born out of messy hackathon folders.
-    image: /project-gallery/rename-dirs.webp
+    image: /project-gallery/rename-dirs-before.png
+    gallery:
+      - image: /project-gallery/rename-dirs-path.png
+      - image: /project-gallery/rename-dirs-format.png
+      - image: /project-gallery/rename-dirs-confirm.png
+      - image: /project-gallery/rename-dirs-after.png
     story: >-
       When I’m in a hurry, I give every folder a slightly different name. After
       a few hackathons I got tired of fixing them one by one.
