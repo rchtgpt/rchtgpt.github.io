@@ -2,6 +2,23 @@
 label: 01 / after hours
 heading: things i’ve *built.*
 projects:
+  - slug: rename-contacts
+    date: 2026-12-24
+    category: Apps
+    tools: React Native · Expo · TypeScript · Swift
+    name: Rename Contacts
+    description: An iPhone app that finds messy names in your address book and lets you fix them in one pass.
+    image: /project-gallery/rename-contacts-ios.webp
+    alt: Rename Contacts showing proposed edits for sample names
+    gallery:
+      - image: /project-gallery/rename-contacts-pair.webp
+        alt: Home and review screens in light and dark mode
+    note: iOS · Interface previews
+    story: >-
+      I first tried to build this in Python in 2021. Five years later, I made an Apple Shortcut that asked me to select 900 contacts by hand. Then it suggested renaming someone to the exact same thing.
+    process: >-
+      So I built an iPhone app that starts by hiding everything it would leave alone. It skips familiar labels like “Didi” and “Mom,” shows extra spaces as dots, and lets me review the whole batch before saving. I can undo the last save while the app is open.
+    url: https://github.com/rchtgpt/rename-contacts-ios
   - slug: visible-strings
     date: 2026-05-10
     category: Apps
@@ -311,20 +328,6 @@ projects:
       directories, with options for capitalization, spaces and hyphens.
     url: https://github.com/rchtgpt/rename-dirs
     extra: https://pypi.org/project/rename-dirs/
-  - slug: rename-contacts
-    date: 2021-05-03
-    category: Tools
-    tools: Python
-    name: Rename Contacts
-    description: An experiment with consistent formatting for contact names.
-    image: /project-gallery/rename-contacts.webp
-    story: >-
-      After working on directory names, I explored the same problem in an
-      address book. The input is a set of names with different capitalization
-      and separators.
-    process: >-
-      The prototype looks at how a single formatting choice could apply across a
-      list of contacts.
   - slug: certifyed
     date: 2020-10-24
     category: Tools

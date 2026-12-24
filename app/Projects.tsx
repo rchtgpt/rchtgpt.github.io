@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from "react"
 import {ArrowLeft,ArrowRight,ArrowUpRight,Asterisk,Minus,Play,Plus,Search,X} from "lucide-react"
 import catalog from "../content/projects.md"
 import Inline from "./Inline"
+import ContactDemo from "./ContactDemo"
 import site from "../content/site.md"
 
 const {projects}=catalog
@@ -184,6 +185,7 @@ export function ProjectPage({slug}:{slug:string}){
         </div>:photo(current)}
         <figcaption>{!p.video&&controls}{p.note&&<span>{p.note}</span>}</figcaption>
       </figure>
+      {slug==="rename-contacts"&&<ContactDemo/>}
       <div className="storyText">
         <aside>
           <small>Details</small><p>{p.tools}</p>
