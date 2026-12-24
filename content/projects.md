@@ -7,7 +7,9 @@ projects:
     category: Apps
     tools: React Native · Expo · Supabase
     name: the visible strings
-    description: A shared journal for dates we’ve been on and places we want to go.
+    description: >-
+      A shared journal for dates my girlfriend and i have been on + places we
+      want to go.
     image: /project-gallery/visible-strings-15-pro-max.png
     story: >-
       I built this for [Simar](https://simarhasteer.github.io/) and me. We had
@@ -22,7 +24,9 @@ projects:
     category: Apps
     tools: Kotlin · Esri Hackathon
     name: EasyAisle
-    description: A shopping list that maps a route through the store.
+    description: >-
+      The android app converts a shopping list into a grocery store's indoor map
+      route using ArcGIS Indoor.
     image: /project-gallery/easyaisle.webp
     note: Esri Hackathon · First place
     story: >-
