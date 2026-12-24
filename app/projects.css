@@ -37,6 +37,7 @@
 .storyArt{margin:40px 0}
 .storyZoom{display:block;background:#f6f5f1;position:relative;width:100%;cursor:zoom-in;border-radius:7px;overflow:hidden}
 .storyZoom>img{width:100%;display:block;max-height:70svh;object-fit:contain}
+.storyZoom.framed{padding-block:40px}
 .storyZoom>span{display:grid;place-items:center;width:34px;height:34px;background:white;position:absolute;bottom:12px;right:12px;border-radius:50%;box-shadow:0 1px 6px #17120822}
 .demoGallery{display:grid;grid-template-columns:4fr 3fr 4fr;gap:clamp(10px,1.4vw,20px);align-items:center}
 .demoGallery>*{min-width:0}

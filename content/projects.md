@@ -268,7 +268,9 @@ projects:
     tools: Git · GitHub Actions
     name: Contribution Art
     description: My name in the squares of a GitHub contribution graph.
-    image: /project-gallery/git-art.webp
+    image: /project-gallery/git-art-contributions.png
+    alt: Green squares spell “rachitgupta” across my GitHub contribution graph.
+    background: "#212830"
     story: >-
       I treated the contribution calendar like a tiny canvas. Each weekday is a
       row and each week is a column.

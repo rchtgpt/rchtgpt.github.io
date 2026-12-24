@@ -148,7 +148,8 @@ export function ProjectPage({slug}:{slug:string}){
   }
   function photo(i:number){
     const {image,alt}=images[i]
-    return <button key={image} onClick={()=>enlarge(i)} aria-label={"Enlarge "+(alt||p.name+" image")} className="storyZoom">
+    return <button key={image} onClick={()=>enlarge(i)} aria-label={"Enlarge "+(alt||p.name+" image")}
+      className={p.background?"storyZoom framed":"storyZoom"} style={{backgroundColor:p.background}}>
       <img src={image} alt={alt||p.name+" — project visual "+(i+1)}/>
       <span><Plus size={18}/></span>
     </button>
@@ -194,7 +195,7 @@ export function ProjectPage({slug}:{slug:string}){
         </div>
       </div>
       <a href={"/work/"+next.slug+suffix} className="nextWork">
-        <img className={next.video?"demoCover":undefined} alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
+        <img className={next.video?"demoCover":undefined} style={{backgroundColor:next.background}} alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
       </a>
     </article>
     <dialog ref={zoom} className="zoomWork" aria-label={p.name} onKeyDown={e=>{
