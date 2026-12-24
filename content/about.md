@@ -2,14 +2,21 @@
 label: 02 / about
 heading: the *human* behind this.
 photos:
-  - image: /about-me-gallery/about-me-1.webp
-    alt: In the sunshine
-  - image: /about-me-gallery/about-me-2.webp
-    alt: By the coast
-  - image: /about-me-gallery/about-me-3.webp
-    alt: Among the flowers
-  - image: /apple-photos-gallery/apple-photos-1.webp
-    alt: Manhattan Bridge
+  - image: /about-me-gallery/graduation.webp
+    alt: With my family on graduation day at Georgia Tech
+  - image: /about-me-gallery/deer.webp
+    alt: Smiling in the sun with two spotted deer behind me
+  - image: /about-me-gallery/skyline.webp
+    alt: By the water with the New York skyline lit up at night
+  - image: /about-me-gallery/park.webp
+    alt: Smiling on a tree-lined park path
+    position: right center
+  - image: /about-me-gallery/waterfront.webp
+    alt: Wearing sunglasses by the river with the skyline across the water
+    position: 80% center
+  - image: /about-me-gallery/georgia-tech.webp
+    alt: Standing beside a gold Georgia Tech car
+    position: center 90%
 ---
 I grew up in Gurgaon, India, and moved to the US when I was 17 to study Computer Science at [Georgia Tech](https://www.gatech.edu/). I spent three and a half years in Atlanta, where I led [Product@GT](https://instagram.com/product.gt), a student-run organization that brought together developers, designers, and product managers to build software for local organizations.
 

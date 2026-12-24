@@ -30,8 +30,8 @@ function Album(){
         if(Math.abs(delta)>40)move(delta<0?1:-1)
       }}>
       {[2,1,0].slice(-photos.length).map(offset=>{
-        const {image:file,alt}=photos[(index+offset)%photos.length]
-        return <img key={file+offset} src={file} loading="lazy" decoding="async" draggable={false} alt={offset?"":alt}/>
+        const {image:file,alt,position}=photos[(index+offset)%photos.length]
+        return <img key={file+offset} src={file} style={{objectPosition:position}} loading="lazy" decoding="async" draggable={false} alt={offset?"":alt}/>
       })}
     </button>
     {photos.length>1&&<div className="controls">

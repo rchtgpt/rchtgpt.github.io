@@ -67,6 +67,7 @@ content:
         fields:
           - {name: image, label: Photo, type: image, required: true}
           - {name: alt, label: Description, type: string, required: true}
+          - {name: position, label: Photo alignment, type: string, description: "Leave blank to center the photo, or use a position like right center or 80% 50%."}
   - name: site
     label: Navigation, footer and search previews
     type: file

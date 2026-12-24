@@ -21,7 +21,7 @@ declare module "*/projects.md" {
   export default data
 }
 declare module "*/about.md" {
-  const about:{label:string;heading:string;body:string;photos:{image:string;alt:string}[]}
+  const about:{label:string;heading:string;body:string;photos:{image:string;alt:string;position?:string}[]}
   export default about
 }
 declare module "*/bookshelf.md" {
