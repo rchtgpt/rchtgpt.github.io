@@ -82,11 +82,19 @@ projects:
     tools: Python · WebSockets
     name: Captain Grok
     description: A voice-controlled drone with a live camera feed.
-    image: /project-gallery/captain-grok.webp
+    image: /project-gallery/captain-grok-team.webp
+    alt: The Captain Grok team watches a DJI Tello hover at the xAI Hackathon.
+    video: /project-gallery/captain-grok-demo.mp4
+    poster: /project-gallery/captain-grok-demo.jpg
+    captions: /project-gallery/captain-grok-demo.vtt
+    gallery:
+      - image: /project-gallery/captain-grok-talk.webp
+        alt: A speaker joins the hackathon by video call on two screens above the audience.
     story: >-
-      The project connects a phone call to a DJI Tello. The web interface brings
-      a transcript and the drone’s camera feed together so you can see what it
-      heard and what it sees.
+      We built Captain Grok for the xAI Hackathon in December 2025. You can give
+      a DJI Tello flight instructions over the phone. The web interface shows a transcript
+      alongside the drone’s live camera feed so you can see what it heard and
+      what it sees.
     process: >-
       The system uses speech recognition and Grok to interpret instructions. A
       mock mode lets the team test the interface without flying the drone.

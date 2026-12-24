@@ -6,6 +6,7 @@
 .workList{border-top:1px solid var(--line)}
 .workCover{position:relative;flex:none;width:clamp(140px,19%,200px);aspect-ratio:1.5;overflow:hidden;border-radius:5px;background:#f5f4ef}
 .workCover img,.nextWork img{width:100%;height:100%;display:block;object-fit:contain}
+.workCover .demoCover,.nextWork .demoCover{object-fit:cover;object-position:center 14%}
 .workCover img{transition:transform .32s}
 @media(hover:hover){.workCard:hover img{transform:scale(1.035)}}
 .workLabel{min-width:0}
@@ -37,6 +38,19 @@
 .storyZoom{display:block;background:#f6f5f1;position:relative;width:100%;cursor:zoom-in;border-radius:7px;overflow:hidden}
 .storyZoom>img{width:100%;display:block;max-height:70svh;object-fit:contain}
 .storyZoom>span{display:grid;place-items:center;width:34px;height:34px;background:white;position:absolute;bottom:12px;right:12px;border-radius:50%;box-shadow:0 1px 6px #17120822}
+.demoGallery{display:grid;grid-template-columns:4fr 3fr 4fr;gap:clamp(10px,1.4vw,20px);align-items:center}
+.demoGallery>*{min-width:0}
+.demoPlayer{grid-column:2;grid-row:1;position:relative}
+.demoPlayer video{display:block;width:100%;aspect-ratio:9/16;border-radius:7px;background:var(--ink)}
+.playDemo{position:absolute;inset:0;width:100%;height:100%;border-radius:7px}
+.playDemo span{position:absolute;top:65%;left:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:24px;background:white;box-shadow:0 2px 10px #17120826;font-size:15px;font-weight:500;white-space:nowrap}
+.playDemo svg{color:var(--blue)}
+.demoGallery .storyZoom img{aspect-ratio:3/4;max-height:none}
+@media(max-width:760px){
+  .demoGallery{grid-template-columns:1fr 1fr}
+  .demoPlayer{grid-column:1/-1;width:min(100%,42svh);justify-self:center}
+  .demoGallery .storyZoom>span{bottom:7px;right:7px;width:28px;height:28px}
+}
 .storyArt figcaption{justify-content:space-between;gap:10px;flex-wrap:wrap}
 .storyArt figcaption:not(:empty){padding-top:6px;min-height:40px}
 .imageControls{gap:6px;white-space:nowrap}

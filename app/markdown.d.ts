@@ -14,7 +14,8 @@ declare module "*/home.md" {
 declare module "*/projects.md" {
   const data:{label:string;heading:string;projects:{
     slug:string; name:string; date:string; category:string; tools:string; description:string
-    image:string; background?:string; gallery:{image:string}[]
+    image:string; alt?:string; background?:string; gallery:{image:string;alt?:string}[]
+    video?:string; poster?:string; captions?:string
     story:string; process:string; note?:string; url?:string; extra?:string
   }[]}
   export default data

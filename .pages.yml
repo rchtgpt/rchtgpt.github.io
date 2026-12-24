@@ -32,6 +32,10 @@ content:
           - {name: name, label: Project name, type: string, required: true}
           - {name: description, label: Description, type: text, required: true}
           - {name: image, label: Thumbnail, type: image, required: true}
+          - {name: alt, label: Thumbnail description, type: string}
+          - {name: video, label: Demo video, type: file, description: "A portrait MP4 to play alongside the photos."}
+          - {name: poster, label: Video preview, type: image}
+          - {name: captions, label: English video captions, type: file, description: "WebVTT file for the demo."}
           - {name: note, label: Caption or credit, type: string}
           - {name: story, label: Background, type: text, required: true}
           - {name: process, label: What I worked on, type: text, required: true}
@@ -41,6 +45,7 @@ content:
             list: true
             fields:
               - {name: image, label: Image, type: image, required: true}
+              - {name: alt, label: Image description, type: string}
           - {name: url, label: Project URL, type: string}
           - {name: extra, label: Additional link, type: string}
           - {name: background, label: Optional background color, type: string, description: "For example #fec20b"}

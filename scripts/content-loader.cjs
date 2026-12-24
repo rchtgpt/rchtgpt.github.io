@@ -23,7 +23,7 @@ function validate(data,fields,location){
     if(!value&&!field.required){data[key]="";continue}
     if(typeof value!=="string"||!value.trim())throw Error(label+" needs text")
     if((key==="url"||key==="extra")&&!/^https?:\/\/[^\s]+$/i.test(value))throw Error(label+" needs an http or https URL")
-    if(field.type==="image"&&!/^\/(?!\/)/.test(value))throw Error(label+" needs a local image path beginning with /")
+    if(["image","file"].includes(field.type)&&!/^\/(?!\/)/.test(value))throw Error(label+" needs a local file path beginning with /")
   }
 }
 

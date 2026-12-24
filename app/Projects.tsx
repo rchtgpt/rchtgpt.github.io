@@ -1,6 +1,6 @@
 "use client"
 import {useEffect,useRef,useState} from "react"
-import {ArrowLeft,ArrowRight,ArrowUpRight,Asterisk,Minus,Plus,Search,X} from "lucide-react"
+import {ArrowLeft,ArrowRight,ArrowUpRight,Asterisk,Minus,Play,Plus,Search,X} from "lucide-react"
 import catalog from "../content/projects.md"
 import Inline from "./Inline"
 import site from "../content/site.md"
@@ -14,7 +14,7 @@ function Cards({items,gallery=false,from=""}:{items:Project[];gallery?:boolean;f
   return <div className={gallery?"workTiles":"workList"}>
     {items.map(p=><a className="workCard" key={p.slug} href={"/work/"+p.slug+from}>
       <div className="workCover" style={{backgroundColor:p.background}}>
-        <img src={p.image} alt="" loading="lazy" decoding="async"/>
+        <img className={p.video?"demoCover":undefined} src={p.image} alt="" loading="lazy" decoding="async"/>
       </div>
       <div className="workLabel">
         <small>{p.category} · {p.date.slice(0,4)}</small>
@@ -136,9 +136,23 @@ export function ProjectPage({slug}:{slug:string}){
   const returnUrl=(fromArchive?"/archive":"/projects")+(back.size?"?"+back:"")
   const index=projects.findIndex(p=>p.slug===slug)
   const p=projects[index],next=projects[(index+1)%projects.length]
-  const images=[p.image,...p.gallery.map(g=>g.image)]
+  const images=[p,...p.gallery]
   const [current,setCurrent]=useState(0)
+  const [started,setStarted]=useState(false)
+  const player=useRef<HTMLVideoElement>(null)
   const zoom=useRef<HTMLDialogElement>(null)
+  function enlarge(i:number){
+    player.current?.pause()
+    setCurrent(i)
+    zoom.current?.showModal()
+  }
+  function photo(i:number){
+    const {image,alt}=images[i]
+    return <button key={image} onClick={()=>enlarge(i)} aria-label={"Enlarge "+(alt||p.name+" image")} className="storyZoom">
+      <img src={image} alt={alt||p.name+" — project visual "+(i+1)}/>
+      <span><Plus size={18}/></span>
+    </button>
+  }
   function step(delta:number){setCurrent(i=>(i+delta+images.length)%images.length)}
   const controls=images.length>1&&<div className="imageControls">
     <button aria-label="Previous image" onClick={()=>step(-1)}><ArrowLeft size={18}/></button>
@@ -154,11 +168,20 @@ export function ProjectPage({slug}:{slug:string}){
         <p>{p.description}</p>
       </div>
       <figure className="storyArt">
-        <button onClick={()=>zoom.current?.showModal()} aria-label={"Enlarge "+p.name+" image"} className="storyZoom">
-          <img src={images[current]} alt={p.name+" — project visual "+(current+1)}/>
-          <span><Plus size={18}/></span>
-        </button>
-        <figcaption>{controls}{p.note&&<span>{p.note}</span>}</figcaption>
+        {p.video?<div className="demoGallery">
+          <div className="demoPlayer">
+            <video ref={player} src={p.video} poster={p.poster||undefined} controls={started} playsInline
+              preload="none" aria-label={p.name+" demo"} onPlay={()=>setStarted(true)}>
+              {p.captions&&<track kind="captions" srcLang="en" label="English" src={p.captions}/>}
+              <a href={p.video}>Open the demo video</a>
+            </video>
+            {!started&&<button className="playDemo" onClick={()=>player.current?.play().catch(()=>setStarted(true))}>
+              <span><Play size={16} fill="currentColor"/>Play demo</span>
+            </button>}
+          </div>
+          {images.map((_,i)=>photo(i))}
+        </div>:photo(current)}
+        <figcaption>{!p.video&&controls}{p.note&&<span>{p.note}</span>}</figcaption>
       </figure>
       <div className="storyText">
         <aside>
@@ -171,7 +194,7 @@ export function ProjectPage({slug}:{slug:string}){
         </div>
       </div>
       <a href={"/work/"+next.slug+suffix} className="nextWork">
-        <img alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
+        <img className={next.video?"demoCover":undefined} alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
       </a>
     </article>
     <dialog ref={zoom} className="zoomWork" aria-label={p.name} onKeyDown={e=>{
@@ -179,7 +202,7 @@ export function ProjectPage({slug}:{slug:string}){
       if(e.key==="ArrowRight")step(1)
     }} onClick={e=>{if(e.target===zoom.current)zoom.current.close()}}>
       <button className="closeWork" aria-label="Close image" onClick={()=>zoom.current?.close()}><X/></button>
-      <img src={images[current]} alt={p.name+" — enlarged visual "+(current+1)}/>{controls}
+      <img src={images[current].image} alt={images[current].alt||p.name+" — enlarged visual "+(current+1)}/>{controls}
     </dialog>
   </main>
 }
