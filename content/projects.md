@@ -2,6 +2,40 @@
 label: 01 / after hours
 heading: things i’ve *built.*
 projects:
+  - slug: rename-dirs
+    date: 2026-12-24
+    category: Tools
+    tools: Python · curses · PyPI
+    name: rename-dirs
+    description: Clean up a folder of messy filenames in one keyboard-driven review.
+    image: /project-gallery/rd-batch.webp
+    alt: Eight files selected for renaming, two left untouched
+    note: Open source · macOS and Linux
+    gallery:
+      - image: /project-gallery/rd-review.webp
+        alt: Current names beside proposed filenames
+      - image: /project-gallery/rd-skip.webp
+        alt: Keeping an original filename with Space
+      - image: /project-gallery/rd-snake.webp
+        alt: Preview using underscores
+      - image: /project-gallery/rd-title.webp
+        alt: Preview using title case and hyphens
+      - image: /project-gallery/rd-keys.webp
+        alt: Keyboard shortcuts
+      - image: /project-gallery/rd-back.webp
+        alt: Confirmation defaults to going back
+      - image: /project-gallery/rd-confirm.webp
+        alt: Confirming a batch of eight files
+    story: >-
+      I started this in 2021 after one too many hackathons left me with folders
+      full of inconsistent names. In 2026 I rebuilt it around the part I used to
+      do by hand, checking which names I actually wanted to keep.
+    process: >-
+      I put the old and new names side by side. Space keeps a file exactly as it is.
+      One confirmation applies the rest, after checking again for changed files
+      and naming conflicts. Everything runs locally.
+    url: https://github.com/rchtgpt/rename-dirs
+    extra: https://pypi.org/project/rename-dirs/
   - slug: rename-contacts
     date: 2026-12-24
     category: Apps
@@ -308,26 +342,6 @@ projects:
     process: " The M resonates two people shaking hands. The letter P depicts a wallet in it."
     url: https://www.behance.net/gallery/94043205/Mifos-Pay-Logo
     extra: https://github.com/openMF/mifos-pay/blob/dev/README.md
-  - slug: rename-dirs
-    date: 2021-01-31
-    category: Tools
-    tools: Python · PyPI
-    name: rename-dirs
-    description: A batch rename tool born out of messy hackathon folders.
-    image: /project-gallery/rename-dirs-before.png
-    gallery:
-      - image: /project-gallery/rename-dirs-path.png
-      - image: /project-gallery/rename-dirs-format.png
-      - image: /project-gallery/rename-dirs-confirm.png
-      - image: /project-gallery/rename-dirs-after.png
-    story: >-
-      When I’m in a hurry, I give every folder a slightly different name. After
-      a few hackathons I got tired of fixing them one by one.
-    process: >-
-      I wrote a Python utility that applies a consistent naming style across
-      directories, with options for capitalization, spaces and hyphens.
-    url: https://github.com/rchtgpt/rename-dirs
-    extra: https://pypi.org/project/rename-dirs/
   - slug: certifyed
     date: 2020-10-24
     category: Tools
