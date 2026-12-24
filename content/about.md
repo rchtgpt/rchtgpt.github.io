@@ -2,12 +2,12 @@
 label: 02 / about
 heading: the *human* behind this.
 photos:
-  - image: /about-me-gallery/graduation.webp
-    alt: With my family on graduation day at Georgia Tech
   - image: /about-me-gallery/deer.webp
     alt: Smiling in the sun with two spotted deer behind me
   - image: /about-me-gallery/skyline.webp
     alt: By the water with the New York skyline lit up at night
+  - image: /about-me-gallery/graduation.webp
+    alt: With my family on graduation day at Georgia Tech
   - image: /about-me-gallery/park.webp
     alt: Smiling on a tree-lined park path
     position: right center
