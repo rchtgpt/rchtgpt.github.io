@@ -10,9 +10,9 @@ projects:
     description: A shared journal for dates we’ve been on and places we want to go.
     image: /project-gallery/visible-strings-15-pro-max.png
     story: >-
-      I built this for [Simar](simarhasteer.github.io) and me. We had plenty of
-      ideas for dates, but the list of things we wanted to do and the photos
-      from the things we’d already done lived in different places.
+      I built this for [Simar](https://simarhasteer.github.io) and me. We had
+      plenty of ideas for dates, but the list of things we wanted to do and the
+      photos from the things we’d already done lived in different places.
     process: >-
       A wish can become a plan on the calendar. Once we’ve gone, we can turn it
       into a numbered entry with locations, a note, photos and videos. The
