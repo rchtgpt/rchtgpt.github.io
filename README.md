@@ -27,7 +27,7 @@ makes a Git commit. A push to main triggers the deployment workflow.
 | Editor | File | What to edit |
 | --- | --- | --- |
 | Homepage | [home.md](content/home.md) | Location, greeting, introduction, current role and scroll link |
-| Projects | [projects.md](content/projects.md) | Heading, thumbnails, links, descriptions and order |
+| Projects | [projects.md](content/projects.md) | Heading, thumbnails, links, descriptions and dates |
 | About and photos | [about.md](content/about.md) | Biography, links, photos and alt text |
 | Navigation, footer and search previews | [site.md](content/site.md) | Page title, description, initials, navigation, social links and copyright |
 | My bookshelf | [books.md](content/books.md) | Open Library links in shelf order. See [book editing](BOOKS.md). |
@@ -40,7 +40,10 @@ headings. In the biography and current role, use [link text](https://example.com
 Separate biography paragraphs with a blank line. The renderer supports these
 links and emphasis without executing embedded HTML.
 
-Lists follow file order. Duplicate an entry to add one, or remove its whole
+Projects appear newest first. Enter a quoted project date as `"YYYY-MM-DD"`,
+`"YYYY-MM"` or `"YYYY"`. A partial date follows more specific dates in the
+same period. Projects with equal dates and all other lists follow file order.
+Duplicate an entry to add one, or remove its whole
 block to delete it. Images live under public/. For public/project-gallery/demo.webp
 enter /project-gallery/demo.webp. The CMS image picker fills that path in for you.
 Anonymous recommendations stay separate from your personal shelf.

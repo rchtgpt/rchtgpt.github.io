@@ -36,10 +36,15 @@ module.exports=function(source){
   validate(data,editor.fields,file)
   if(editor.name==="projects"){
     const seen=new Set()
-    for(const {slug} of data.projects){
+    for(const {slug,date} of data.projects){
       if(!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)||seen.has(slug))throw Error("Invalid or repeated project slug: "+slug)
       seen.add(slug)
+      const parsed=new Date(date)
+      if(!/^\d{4}(-\d{2}(-\d{2})?)?$/.test(date)||isNaN(parsed.getTime())||!parsed.toISOString().startsWith(date))
+        throw Error("Invalid project date for "+slug+". Use YYYY, YYYY-MM or YYYY-MM-DD.")
     }
+    // ISO dates sort chronologically. Keep CMS order when dates match.
+    data.projects.sort((a,b)=>b.date.localeCompare(a.date))
   }
   return "export default "+JSON.stringify(data)
 }

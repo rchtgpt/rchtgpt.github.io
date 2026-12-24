@@ -4,19 +4,16 @@ heading: things i’ve *built.*
 projects:
   - slug: visible-strings
     name: the visible strings
-    year: "2026"
+    date: "2026-05-10"
     category: Apps
     tools: React Native · Expo · Supabase
     description: A shared journal for dates we’ve been on and places we want to go.
-    image: /project-gallery/visible-strings.webp
-    note: Interface study with sample entries
+    image: /project-gallery/visible-strings-15-pro-max.png
     story: I built this for Simar and me. We had plenty of ideas for dates, but the list of things we wanted to do and the photos from the things we’d already done lived in different places.
     process: A wish can become a plan on the calendar. Once we’ve gone, we can turn it into a numbered entry with locations, a note, photos and videos. The journal groups everything by month so we can go back through it together.
-    gallery:
-      - image: /project-gallery/visible-strings-2.webp
   - slug: easyaisle
     name: EasyAisle
-    year: "2024"
+    date: "2024-07-27"
     category: Apps
     tools: Kotlin · Esri Hackathon
     description: A shopping list that maps a route through the store.
@@ -28,7 +25,7 @@ projects:
     extra: https://www.youtube.com/shorts/EIcqJpkKyv0
   - slug: blurred-ai
     name: BlurredAI
-    year: "2024"
+    date: "2024-02-17"
     category: Tools
     tools: Python · TreeHacks
     description: A desktop app that masks sensitive details in AI prompts.
@@ -39,7 +36,7 @@ projects:
     url: https://github.com/rchtgpt/BlurredAI
   - slug: lancerate
     name: Lancerate
-    year: "2020"
+    date: "2020-08"
     category: Design
     tools: Product design · Research
     description: A calculator for freelancers figuring out what to charge per hour.
@@ -52,7 +49,7 @@ projects:
     url: https://www.behance.net/gallery/103508665/Lancerate
   - slug: speak-ar
     name: speakAR
-    year: "2023"
+    date: "2023-10-14"
     category: Apps
     tools: Flutter · Augmented reality
     description: Describe an object out loud and see it in the room.
@@ -64,7 +61,7 @@ projects:
     url: https://github.com/rchtgpt/NL2AR
   - slug: ctrl-freak
     name: Ctrl Freak
-    year: "2023"
+    date: "2023-07-14"
     category: Apps
     tools: Flutter · Dart
     description: A visual training log for tracking changes in muscle definition.
@@ -76,7 +73,7 @@ projects:
     url: https://github.com/rchtgpt/ctrl_freaks
   - slug: gitg0
     name: gitg0
-    year: "2020"
+    date: "2020-11-17"
     category: Tools
     tools: Node.js · npm
     description: A command-line companion for naming branches and commits.
@@ -87,7 +84,7 @@ projects:
     extra: https://www.npmjs.com/package/gitg0
   - slug: soochit
     name: Soochit
-    year: "2020"
+    date: "2020-09-26"
     category: Apps
     tools: Flutter · MLH Fellowship
     description: Medication reminders that start with a digital prescription.
@@ -100,7 +97,7 @@ projects:
     url: https://github.com/MLH-Fellowship/soochit
   - slug: mifos-pay
     name: Mifos Pay
-    year: "2023"
+    date: "2023-07-10"
     category: Open source
     tools: Android · Kotlin
     description: A redesign of the steps between opening a wallet and confirming a payment.
@@ -112,7 +109,7 @@ projects:
     url: https://github.com/openMF/mifos-pay
   - slug: captain-grok
     name: Captain Grok
-    year: "2025"
+    date: "2025-12-07"
     category: Apps
     tools: Python · WebSockets
     description: A voice-controlled drone with a live camera feed.
@@ -122,7 +119,7 @@ projects:
     url: https://github.com/rchtgpt/captain-grok
   - slug: promptimizer
     name: Promptimizer
-    year: "2025"
+    date: "2025-12-04"
     category: Research
     tools: Python · CLIP
     description: Comparing image generations from single and decomposed prompts.
@@ -135,7 +132,7 @@ projects:
     url: https://github.com/rchtgpt/novel-view-synthesis-prompt-decomposed
   - slug: sixa
     name: sixa
-    year: "2020"
+    date: "2020"
     category: Design
     tools: Mobile interface · Illustration
     description: A learning app concept with individual profiles for each book.
@@ -145,7 +142,7 @@ projects:
     url: https://www.behance.net/gallery/106883561/sixa
   - slug: greenplate
     name: GreenPlate
-    year: "2024"
+    date: "2024-02-21"
     category: Apps
     tools: Java · Android
     description: A kitchen inventory, recipe browser and shopping list in one app.
@@ -157,7 +154,7 @@ projects:
     url: https://github.com/rchtgpt/CS2340A_Team26
   - slug: hush
     name: Hush
-    year: "2020"
+    date: "2020"
     category: Design
     tools: Research · Visual identity
     description: A design study on the routines of new parents.
@@ -167,7 +164,7 @@ projects:
     url: https://www.behance.net/gallery/107152265/Hush
   - slug: kyt
     name: Kyt
-    year: "2020"
+    date: "2020-08"
     category: Apps
     tools: Mobile design · Development
     description: A travel companion for coordinating with an agency.
@@ -180,7 +177,7 @@ projects:
     extra: https://github.com/kyt-app/kyt-mobile
   - slug: ballon
     name: Ballon
-    year: "2020"
+    date: "2020-08"
     category: Design
     tools: Branding · Research
     description: An election system designed around the constraints of 2020.
@@ -191,7 +188,7 @@ projects:
     url: https://www.behance.net/gallery/103725981/Ballon-Elections-revamped
   - slug: cyber-congress
     name: Cyber Congress
-    year: "2021"
+    date: "2021-04-18"
     category: Design
     tools: Web design · Python
     description: A place for students at Amity Gurgaon to report online harassment.
@@ -201,7 +198,7 @@ projects:
     url: https://www.behance.net/gallery/119530969/Cyber-Congress-Web-app
   - slug: klear
     name: Klear
-    year: "2019"
+    date: "2019-09-30"
     category: Apps
     tools: Android · Machine learning
     description: A mobile guide to sorting waste.
@@ -214,7 +211,7 @@ projects:
     extra: https://github.com/rchtgpt/klear-app
   - slug: mifos-cn
     name: Mifos Mobile CN
-    year: "2019"
+    date: "2019-12-05"
     category: Open source
     tools: Android · Kotlin
     description: A redesign of a mobile banking app built on Fineract CN.
@@ -227,7 +224,7 @@ projects:
     extra: https://github.com/openMF/mifos-mobile-cn
   - slug: git-art
     name: Contribution Art
-    year: "2026"
+    date: "2026-12-23"
     category: Tools
     tools: Git · GitHub Actions
     description: My name in the squares of a GitHub contribution graph.
@@ -237,7 +234,7 @@ projects:
     url: https://github.com/rchtgpt/contribution-art
   - slug: polarization
     name: TikTok across languages
-    year: "2024"
+    date: "2024-03-17"
     category: Research
     tools: Python · Jupyter
     description: A comparison of Hebrew and Arabic discussions of the Israel–Palestine conflict.
@@ -247,7 +244,7 @@ projects:
     url: https://github.com/rchtgpt/LRLs-Polarization
   - slug: fitsnap
     name: FitSnap
-    year: "2024"
+    date: "2024-10-30"
     category: Apps
     tools: Flutter · Firebase
     description: A photo feed for sharing workouts.
@@ -256,7 +253,7 @@ projects:
     process: I built a Flutter prototype with a sign-in screen, a shared feed and a post component that can be reused throughout the feed.
   - slug: fetch-list
     name: Fetch List
-    year: "2024"
+    date: "2024-09-21"
     category: Apps
     tools: Kotlin · Android
     description: A study in making a long, messy list easier to scan.
@@ -268,7 +265,7 @@ projects:
     url: https://github.com/rchtgpt/fetch-android-exercise
   - slug: nationality-guesser
     name: Nationality Guesser
-    year: "2024"
+    date: "2024-09-07"
     category: Apps
     tools: Android · Georgia Tech
     description: An Android class exercise exploring a name prediction API.
@@ -280,7 +277,7 @@ projects:
     url: https://github.com/adityakabu24/MAS_PA_1
   - slug: image-grid
     name: Image Grid
-    year: "2024"
+    date: "2024-10-15"
     category: Apps
     tools: Kotlin · Android
     description: A photo grid with a favorites collection.
@@ -290,7 +287,7 @@ projects:
     url: https://github.com/rchtgpt/verkada-android-starter-code
   - slug: mifos-logo
     name: Mifos Pay logo
-    year: "2019"
+    date: "2019-12"
     category: Design
     tools: Identity · Icon design
     description: A geometric monogram for a mobile wallet.
@@ -302,7 +299,7 @@ projects:
     url: https://www.behance.net/gallery/94043205/Mifos-Pay-Logo
   - slug: summit
     name: Summit
-    year: "2020"
+    date: "2020-11-08"
     category: Tools
     tools: JavaScript · NLP
     description: A shorter way to read long blog posts.
@@ -312,7 +309,7 @@ projects:
     url: https://github.com/rchtgpt/summit
   - slug: woke-ux
     name: WokeUX
-    year: "2021"
+    date: "2021-05-29"
     category: Tools
     tools: Vue · Web design
     description: A prototype for checking how inclusive a web design is.
@@ -321,7 +318,7 @@ projects:
     process: The Vue prototype brings a measurement flow and design suggestions together so someone can go from an assessment to a change they can make.
   - slug: rename-dirs
     name: rename-dirs
-    year: "2021"
+    date: "2021-01-31"
     category: Tools
     tools: Python · PyPI
     description: A batch rename tool born out of messy hackathon folders.
@@ -332,7 +329,7 @@ projects:
     extra: https://pypi.org/project/rename-dirs/
   - slug: rename-contacts
     name: Rename Contacts
-    year: "2021"
+    date: "2021-05-03"
     category: Tools
     tools: Python
     description: An experiment with consistent formatting for contact names.
@@ -341,7 +338,7 @@ projects:
     process: The prototype looks at how a single formatting choice could apply across a list of contacts.
   - slug: notion-tasks
     name: Notion to Google Tasks
-    year: "2020"
+    date: "2020-10-06"
     category: Tools
     tools: Python · Automation
     description: A small script for moving to-dos between two apps.
@@ -350,7 +347,7 @@ projects:
     process: The project focuses on the handoff between the two lists and the work of entering the same task twice.
   - slug: tablot
     name: Tablot
-    year: "2020"
+    date: "2020-06-14"
     category: Tools
     tools: Python · Discord
     description: A Discord bot that turns a public spreadsheet into a table in chat.
@@ -360,7 +357,7 @@ projects:
     url: https://github.com/rchtgpt/tablot
   - slug: sheet-bot
     name: Gsheet Bot
-    year: "2020"
+    date: "2020-04-29"
     category: Tools
     tools: Python · Discord
     description: A server roster exported to Google Sheets.
@@ -369,7 +366,7 @@ projects:
     process: It puts the roster in a spreadsheet so organizers can sort and work with it outside the chat.
   - slug: certifyed
     name: Certifyed
-    year: "2020"
+    date: "2020-10-24"
     category: Tools
     tools: Python · PDF
     description: A certificate generator for Tech Syndicate.
@@ -379,7 +376,7 @@ projects:
     url: https://github.com/rchtgpt/certifyed
   - slug: kraft
     name: Kraft
-    year: "2020"
+    date: "2020-08-07"
     category: Apps
     tools: Flutter · Product concept
     description: A community for sharing ways to reuse everyday things.
@@ -388,7 +385,7 @@ projects:
     process: The proposal brought video tutorials and written projects into one place, with a creator role for the people publishing them.
   - slug: oloid
     name: Oloid
-    year: "2020"
+    date: "2020-10-08"
     category: Open source
     tools: Flutter · MLH Fellowship
     description: An exam app designed for unreliable internet connections.
@@ -398,7 +395,7 @@ projects:
     url: https://github.com/MLH-Fellowship/Oloid
   - slug: the-road
     name: The Road Not Taken
-    year: "2020"
+    date: "2020-10-23"
     category: Open source
     tools: Interactive fiction · MLH
     description: A branching story inspired by Robert Frost.
@@ -408,7 +405,7 @@ projects:
     url: https://github.com/QEDK/the-road-not-taken
   - slug: health-monitor
     name: Health Monitor
-    year: "2020"
+    date: "2020-12-11"
     category: Open source
     tools: Interface design
     description: An interface proposal for an at-home assessment app.
@@ -418,7 +415,7 @@ projects:
     url: https://github.com/yashk2000/HealthMonitor
   - slug: mifos-mobile
     name: Mifos Mobile
-    year: "2019"
+    date: "2019-12-04"
     category: Open source
     tools: Java · Android
     description: Small fixes to a mobile banking client.
@@ -428,7 +425,7 @@ projects:
     url: https://github.com/openMF/mifos-mobile
   - slug: field-officer
     name: Mifos Field Officer
-    year: "2019"
+    date: "2019-12-09"
     category: Open source
     tools: Java · Android
     description: Making empty states match what’s in a customer account.
@@ -438,7 +435,7 @@ projects:
     url: https://github.com/openMF/mifos-x-field-officer-app
   - slug: queria
     name: Queria
-    year: "2019"
+    date: "2019-07-13"
     category: Open source
     tools: Python · Web design
     description: A collaborative search engine built during XINO’s open-source marathon.
@@ -448,7 +445,7 @@ projects:
     url: https://github.com/XINO-DPSR/open-source-marathon
   - slug: spot
     name: Spot
-    year: "2019"
+    date: "2019-06-26"
     category: Open source
     tools: Mobile UI · Firebase
     description: An early mobile prototype for identifying plant diseases.
@@ -458,7 +455,7 @@ projects:
     url: https://github.com/sync-x/spot
   - slug: robotronics
     name: Robotronics
-    year: "2020"
+    date: "2020-08"
     category: Design
     tools: Vector illustration
     description: An illustrated event cover for a school tech symposium.
@@ -467,7 +464,7 @@ projects:
     process: The illustration was designed for a wide Facebook cover. I paired a programmer at a desk with three repetitions of the event name.
   - slug: tapestry
     name: Tapestry
-    year: "2020"
+    date: "2020-04"
     category: Design
     tools: Mobile design
     description: A ten-hour design brief for a Canadian mobile wallet.
@@ -476,7 +473,7 @@ projects:
     process: I worked within a ten-hour window, carrying a common visual system across the account, transaction and navigation screens.
   - slug: election-poster
     name: Election poster
-    year: "2020"
+    date: "2020-08"
     category: Design
     tools: Illustration · Print
     description: A student election poster inspired by crosswords.
@@ -485,7 +482,7 @@ projects:
     process: I paired a vector portrait with scattered letter tiles and tested several compositions for the campaign.
   - slug: ansh
     name: Ansh
-    year: "2020"
+    date: "2020-03"
     category: Design
     tools: Vector portrait
     description: A portrait for a friend who inspired me.
@@ -497,7 +494,7 @@ projects:
     url: https://www.behance.net/gallery/94511873/Ansh-Vector-Project
   - slug: self-portrait
     name: Self-portrait
-    year: "2020"
+    date: "2020-03"
     category: Design
     tools: Vector illustration
     description: An experiment in drawing myself with flat shapes.
@@ -509,7 +506,7 @@ projects:
     url: https://www.behance.net/gallery/94085181/Rachit-Gupta
   - slug: gci
     name: Google Code-in
-    year: "2019"
+    date: "2019"
     category: Research
     tools: Mifos · Google Code-in
     description: Design, engineering and financial inclusion research for Mifos.
@@ -518,7 +515,7 @@ projects:
     process: I also designed this graphic for the collaboration between Google Code-in and Mifos. Several of the interface projects have their own entries here.
   - slug: directory
     name: Mifos Partner Directory
-    year: "2019"
+    date: "2019-12"
     category: Design
     tools: Web design · Wireframes
     description: A new way to browse the Mifos partner network.
@@ -527,7 +524,7 @@ projects:
     process: The layout gives each partner a consistent entry and groups the information people need when comparing organizations.
   - slug: marketplace
     name: Mifos App Store
-    year: "2019"
+    date: "2019-12"
     category: Design
     tools: Web design · Prototyping
     description: A marketplace interface for the Mifos ecosystem.
@@ -536,7 +533,7 @@ projects:
     process: I made a prototype to show the navigation and the relationship between the product cards and their detail views.
   - slug: tedx
     name: TEDx AISG46
-    year: "2019"
+    date: "2019-12"
     category: Design
     tools: Event identity · Print
     description: A visual identity across a school TEDx event.
@@ -545,7 +542,7 @@ projects:
     process: The work ranged from large event banners and posters to speaker materials and mementos. The red and black treatment ties the different sizes together.
   - slug: blend
     name: Blend
-    year: "2019"
+    date: "2019-10"
     category: Design
     tools: Illustration · Mobile design
     description: A retro makeup palette and mobile store concept.
@@ -554,7 +551,7 @@ projects:
     process: I carried the colors and geometric forms of the palette through to the mobile shopping screens.
   - slug: portfolio
     name: Portfolio iterations
-    year: "2024"
+    date: "2024-01-16"
     category: Design
     tools: Web design · CSS
     description: A collection of experiments with my own corner of the internet.
@@ -565,7 +562,7 @@ projects:
     extra: https://rchtgpt.github.io/portfolio-makeover/
   - slug: this-site
     name: This website
-    year: "2026"
+    date: "2026-12-22"
     category: Tools
     tools: Next.js · Three.js
     description: A walking tour of my projects, photos and bookshelf.
@@ -575,7 +572,7 @@ projects:
     url: https://github.com/rchtgpt/rchtgpt.github.io
   - slug: election-chat
     name: Election Q&A
-    year: "2020"
+    date: "2020-08-28"
     category: Tools
     tools: Dialogflow · HTML
     description: A conversational interface for questions about voting in India.
@@ -584,7 +581,7 @@ projects:
     process: The page suggests a few starting questions alongside a Dialogflow chat interface. It’s an early interface experiment, separate from the Ballon voting concept.
   - slug: cold-email
     name: Cold email template
-    year: "2020"
+    date: "2020-08-28"
     category: Design
     tools: HTML · Email
     description: An HTML template for sending a first introduction.

@@ -17,7 +17,7 @@ function Cards({items,gallery=false,from=""}:{items:Project[];gallery?:boolean;f
         <img src={p.image} alt="" loading="lazy" decoding="async"/>
       </div>
       <div className="workLabel">
-        <small>{p.category} · {p.year}</small>
+        <small>{p.category} · {p.date.slice(0,4)}</small>
         <h3>{p.name}</h3>
         {!gallery&&<p>{p.description}</p>}
       </div>
@@ -98,7 +98,7 @@ export function Archive(){
   if(filter!=="All")context.set("category",filter)
   if(query)context.set("q",query)
   const matches=projects.filter(p=>(filter==="All"||p.category===filter)&&
-    [p.name,p.tools,p.description,p.year,p.category].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
+    [p.name,p.tools,p.description,p.date,p.category].join(" ").toLowerCase().includes(query.trim().toLowerCase()))
   return <main className="workPage">
     <Masthead back={"/projects"+home} label="Selected work"/>
     <div className="workBody">
@@ -149,7 +149,7 @@ export function ProjectPage({slug}:{slug:string}){
     <Masthead back={returnUrl} label={fromArchive?"All projects":"Selected work"}/>
     <article className="workBody">
       <div className="storyTitle">
-        <small>{p.year}　/　{p.category}</small>
+        <small>{p.date.slice(0,4)}　/　{p.category}</small>
         <h1>{p.name}<em>.</em></h1>
         <p>{p.description}</p>
       </div>

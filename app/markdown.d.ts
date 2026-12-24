@@ -13,7 +13,7 @@ declare module "*/home.md" {
 }
 declare module "*/projects.md" {
   const data:{label:string;heading:string;projects:{
-    slug:string; name:string; year:string; category:string; tools:string; description:string
+    slug:string; name:string; date:string; category:string; tools:string; description:string
     image:string; background?:string; gallery:{image:string}[]
     story:string; process:string; note?:string; url?:string; extra?:string
   }[]}

@@ -21,12 +21,12 @@ content:
       - {name: label, label: Section label, type: string}
       - {name: heading, label: Heading, type: string, description: "Wrap highlighted words in *asterisks*."}
       - name: projects
-        label: Projects (first four appear on the homepage)
+        label: Projects (four newest appear on the homepage)
         type: object
         list: true
         fields:
           - {name: slug, label: Page address, type: string, required: true, description: "Unique lowercase words with hyphens. Keep stable to preserve links."}
-          - {name: year, label: Year, type: string, required: true}
+          - {name: date, label: Project date, type: string, required: true, description: "Use YYYY-MM-DD, YYYY-MM or YYYY. Newest projects appear first. Only the year is displayed."}
           - {name: category, label: Category, type: select, options: {values: [Apps, Design, Tools, Research, Open source]}, required: true}
           - {name: tools, label: Tools or context, type: string, required: true}
           - {name: name, label: Project name, type: string, required: true}
