@@ -165,7 +165,10 @@ export function ProjectPage({slug}:{slug:string}){
           <small>Details</small><p>{p.tools}</p>
           {[p.url,p.extra].map(url=>url&&<a key={url} href={url} target="_blank" rel="noopener noreferrer">{linkName(url)} <ArrowUpRight size={16}/></a>)}
         </aside>
-        <div><p>{p.story}</p><p>{p.process}</p></div>
+        <div>
+          <p><Inline text={p.story}/></p>
+          <p><Inline text={p.process}/></p>
+        </div>
       </div>
       <a href={"/work/"+next.slug+suffix} className="nextWork">
         <img alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
