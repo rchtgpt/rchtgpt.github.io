@@ -6,7 +6,7 @@ projects:
     date: 2026-12-24
     category: Tools
     tools: Python · curses · PyPI
-    name: rename-dirs
+    name: Rename Directories
     description: Clean up a folder of messy filenames in one keyboard-driven review.
     image: /project-gallery/rd-batch.webp
     alt: Eight files selected for renaming, two left untouched
