@@ -4,6 +4,7 @@ import {ArrowLeft,ArrowRight,ArrowUpRight,Asterisk,Minus,Play,Plus,Search,X} fro
 import catalog from "../content/projects.md"
 import Inline from "./Inline"
 import ContactDemo from "./ContactDemo"
+import {track} from "./Analytics"
 import site from "../content/site.md"
 
 const {projects}=catalog
@@ -13,7 +14,8 @@ const featured=4
 
 function Cards({items,gallery=false,from=""}:{items:Project[];gallery?:boolean;from?:string}){
   return <div className={gallery?"workTiles":"workList"}>
-    {items.map(p=><a className="workCard" key={p.slug} href={"/work/"+p.slug+from}>
+    {items.map(p=><a className="workCard" key={p.slug} href={"/work/"+p.slug+from}
+      onClick={()=>track("project-"+p.slug,"Project · "+p.name)}>
       <div className="workCover" style={{backgroundColor:p.background}}>
         <img className={p.video?"demoCover":undefined} src={p.image} alt="" loading="lazy" decoding="async"/>
       </div>
@@ -208,7 +210,8 @@ export function ProjectPage({slug}:{slug:string}){
           <p><Inline text={p.process}/></p>
         </div>
       </div>
-      <a href={"/work/"+next.slug+suffix} className="nextWork">
+      <a href={"/work/"+next.slug+suffix} className="nextWork"
+        onClick={()=>track("project-"+next.slug,"Project · "+next.name)}>
         <img className={next.video?"demoCover":undefined} style={{backgroundColor:next.background}} alt="" src={next.image}/><div><small>Next project</small><h2>{next.name}</h2></div><ArrowRight/>
       </a>
     </article>

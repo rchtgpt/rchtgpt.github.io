@@ -61,11 +61,12 @@ projects:
     date: 2026-05-10
     category: Apps
     tools: React Native · Expo · Supabase
-    name: the visible strings
+    name: Date Journal
     description: >-
       A shared journal for dates my girlfriend and i have been on + places we
       want to go.
-    image: /project-gallery/visible-strings-15-pro-max.png
+    image: /project-gallery/date-journal.png
+    alt: Date Journal showing a photo log of past dates and a wishlist on two iPhones.
     story: >-
       I built this for [Simar](https://simarhasteer.github.io/) and me. We had
       plenty of ideas for dates, but the list of things we wanted to do and the

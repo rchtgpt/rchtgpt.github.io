@@ -6,6 +6,7 @@ import site from "../content/site.md"
 import Inline from "./Inline"
 import Shelf from "./Shelf"
 import Tour from "./Tour"
+import {track} from "./Analytics"
 import {flushSync} from "react-dom"
 import {useState, useEffect, useRef, type MouseEvent} from "react"
 import {ArrowUpRight, ArrowRight, ArrowLeft, ArrowDown, ArrowUp, Asterisk, Menu, X} from "lucide-react"
@@ -46,7 +47,7 @@ function Album(){
 }
 function Social(){
  return <div className="social">{site.socials.map(({name,url})=>
-   <a key={url} href={url}>{name} <ArrowUpRight size={16}/></a>)}</div>
+   <a key={url} href={url} onClick={()=>track("social-"+name.toLowerCase(),"Social · "+name)}>{name} <ArrowUpRight size={16}/></a>)}</div>
 }
 function Copyright(){
   const [year,setYear]=useState("")

@@ -2,6 +2,7 @@ import site from "../content/site.md"
 import "./globals.css"
 import "./projects.css"
 import { Analytics } from "@vercel/analytics/next"
+import PortfolioAnalytics from "./Analytics"
 
 const preview = "https://rchtgpt.github.io/portfolio-preview.png"
 
@@ -27,5 +28,5 @@ export const metadata = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="en"><body>{children}{process.env.VERCEL && <Analytics />}</body></html>
+  return <html lang="en"><body>{children}<PortfolioAnalytics/>{process.env.VERCEL && <Analytics />}</body></html>
 }

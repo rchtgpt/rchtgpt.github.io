@@ -2,6 +2,7 @@
 import shelf from "../content/bookshelf.md"
 import Bookcase from "./Bookcase"
 import BookSearch from "./BookSearch"
+import {track} from "./Analytics"
 import {isMine, listBooks, removePick, type PickedBook} from "./recommendations"
 import {useEffect,useState,useRef,useCallback} from "react"
 import {ArrowUpRight, Plus, X} from "lucide-react"
@@ -39,6 +40,7 @@ export default function Shelf(){
   },[])
 
   const open=useCallback((book?:Book)=>{
+    if(book)track("book-open","Opened a book")
     setError("")
     setView(book ? {kind:"details",book} : {kind:"search"})
   },[])
@@ -50,6 +52,7 @@ export default function Shelf(){
   },[view])
 
   function added(book:PickedBook, temporary:boolean){
+    track("book-recommended","Successfully recommended a book")
     setGuests(prev=>[book,...prev.filter(b=>b.pick_id!==book.pick_id)])
     setNotice(temporary ? "Added. Browser storage is off, so you can only remove it until you refresh." : "Thanks! “"+book.title+"” is on the shelf.")
     setView(current=>current===view ? undefined : current)

@@ -2,10 +2,13 @@
 import { useLayoutEffect, useRef } from "react"
 
 import { Portrait } from "./Portrait"
+import {track} from "./Analytics"
 
 function LittleRachit(){
   return <g stroke="#201f1c" strokeWidth="2.3" fill="none" strokeLinecap="round" strokeLinejoin="round">
-    <g className="legs">
+    <g className="legs" onAnimationIteration={e=>{
+      if(e.animationName==="walk")track("walker-step","Tiny Rachit · one step")
+    }}>
       {[-1,1].map(n=><g key={n} transform={'scale('+n+' 1)'}>
         <path strokeWidth="6" d="M5 -22 Q7 -15 8 -5"/>
         <path fill="white" d="M5 -7 Q13 -9 17 -3 L17 0 H5Z"/>

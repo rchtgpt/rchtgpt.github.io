@@ -15,10 +15,12 @@
 .workLabel p{font-size:16px;line-height:1.43;max-width:54ch}
 .workActions{margin-top:22px;gap:14px 30px;flex-wrap:wrap}
 .workTiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 20px}
-.workTiles .workCard{display:grid;grid-template-columns:1fr auto;align-content:start;gap:14px 6px}
-.workTiles .workCover{grid-column:1/-1;width:100%;aspect-ratio:1.5}
-.workTiles h3{font-size:clamp(21px,2.1vw,29px);margin:5px 0 0}
-.workTiles svg{align-self:end;margin-bottom:4px}
+.workTiles .workCard{container-type:inline-size;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:14px}
+.workTiles .workCover{width:100%}
+.workTiles .workLabel,.workTiles .workCard>svg{grid-area:2/1}
+.workTiles .workCard>svg{align-self:start;width:18px;height:18px}
+.workTiles small{padding-right:22px}
+.workTiles h3{font-size:clamp(15px,12cqi,27px);margin:5px 0 0}
 .workPage{max-width:1190px;padding:0 clamp(24px,7vw,86px) 65px}
 .workNav{margin:0}
 .workNav a:last-child{gap:8px;font-size:15px}
@@ -91,7 +93,8 @@
   .workTiles{gap:24px 14px}
   .workTiles .workCard{gap:11px 0;display:block}
   .workTiles .workCover{margin-bottom:11px;aspect-ratio:1.5}
-  .workTiles h3{font-size:21px}
+  .workTiles small{padding-right:0}
+  .workTiles h3{font-size:clamp(15px,12cqi,21px)}
   .archiveFilters{gap:0 13px}
   .archiveFilters button{font-size:14px}
   .archiveTools{margin:18px 0 28px;gap:6px}
