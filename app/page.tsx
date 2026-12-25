@@ -6,6 +6,7 @@ import site from "../content/site.md"
 import Inline from "./Inline"
 import Shelf from "./Shelf"
 import Tour from "./Tour"
+import StepCounter from "./StepCounter"
 import {track} from "./Analytics"
 import {flushSync} from "react-dom"
 import {useState, useEffect, useRef, type MouseEvent} from "react"
@@ -152,6 +153,7 @@ export default function Home(){
        <a className="action" href="/projects" onClick={navigate}>
          <span className="circle"><ArrowDown size={16}/></span>{home.scroll}<span className="srOnly"> to projects</span>
        </a>
+       <StepCounter/>
      </div>
    </div>
    <SelectedWork/>
