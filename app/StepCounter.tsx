@@ -7,6 +7,7 @@ const url=process.env.NEXT_PUBLIC_SUPABASE_URL
 const key=process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 const nyDate=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/New_York"})
 const numbers=new Intl.NumberFormat("en-US")
+const stepsPerTrip=100
 
 type Snapshot={day:string; total:number; accepted:number}
 
@@ -16,12 +17,12 @@ export default function StepCounter(){
     if(!url||!key||location.hostname!=="rchtgpt.github.io"||window.top!==window)return
     const endpoint=url+"/rest/v1/rpc/daily_walker_steps"
     const headers={apikey:key,"Content-Type":"application/json"}
-    const legs=document.querySelector(".walker .legs")
     const intro=document.querySelector(".introEnd")
-    if(!legs||!intro)return
+    if(!intro)return
     let day=nyDate.format(),page=crypto.randomUUID()
     let steps=0,accepted=0,shared=0,ready=false,busy=false,stopped=false,inView=false
     let lastRead=0
+    let distance=0,range=0,lastY=0
     const canWalk=!navigator.webdriver && navigator.doNotTrack!=="1" &&
       !("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)
 
@@ -30,7 +31,7 @@ export default function StepCounter(){
       if(now===day)return
       day=now
       page=crypto.randomUUID()
-      steps=accepted=shared=lastRead=0
+      distance=steps=accepted=shared=lastRead=0
       ready=false
       setTotal(undefined)
     }
@@ -63,10 +64,24 @@ export default function StepCounter(){
       }
     }
 
-    function walk(event:Event){
-      if((event as AnimationEvent).animationName!=="walk"||document.hidden)return
+    // Keep fractional steps between scroll events. A single flick and many
+    // small movements over the same distance should earn the same total.
+    function currentY(){return Math.max(0,Math.min(scrollY,range))}
+    function measure(){
+      const root=document.documentElement
+      range=Math.max(0,root.scrollHeight-root.clientHeight)
+      lastY=currentY()
+    }
+    function walk(){
+      const y=currentY()
+      const delta=Math.abs(y-lastY)
+      lastY=y
+      if(!delta||!range||document.hidden)return
       rollover()
-      steps++
+      distance+=stepsPerTrip*delta/range
+      const next=Math.round(distance)
+      if(next===steps)return
+      steps=next
       if(ready)setTotal(shared+steps-accepted)
     }
     function refresh(){
@@ -77,14 +92,20 @@ export default function StepCounter(){
     function flush(){void sync(true)}
     function visibility(){
       if(document.hidden)flush()
-      else void sync()
+      else {measure();void sync()}
     }
     const observer=new IntersectionObserver(([entry])=>{
       inView=entry.isIntersecting
       if(inView)refresh()
     })
     observer.observe(intro)
-    if(canWalk)legs.addEventListener("animationiteration",walk)
+    // Establish the baseline after initial section navigation or scroll restoration.
+    const layout=new ResizeObserver(measure)
+    if(canWalk){
+      layout.observe(document.body)
+      window.addEventListener("resize",measure)
+      window.addEventListener("scroll",walk,{passive:true})
+    }
     const timer=window.setInterval(refresh,1500)
     document.addEventListener("visibilitychange",visibility)
     window.addEventListener("pagehide",flush)
@@ -92,7 +113,9 @@ export default function StepCounter(){
       stopped=true
       clearInterval(timer)
       observer.disconnect()
-      legs.removeEventListener("animationiteration",walk)
+      layout.disconnect()
+      window.removeEventListener("resize",measure)
+      window.removeEventListener("scroll",walk)
       document.removeEventListener("visibilitychange",visibility)
       window.removeEventListener("pagehide",flush)
     }
