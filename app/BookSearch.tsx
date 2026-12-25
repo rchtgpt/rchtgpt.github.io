@@ -3,6 +3,7 @@ import Inline from "./Inline"
 import { useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowLeft, ArrowRight, ArrowUpRight, Asterisk, ChevronLeft, ChevronRight, Search } from "lucide-react"
 import { recommend, type Match, type PickedBook } from "./recommendations"
+import { coverUrl } from "./books"
 import { Portrait } from "./Portrait"
 
 type Hit = { key:string; title:string; author_name?:string[]; cover_i?:number }
@@ -34,7 +35,7 @@ async function searchCatalog(q: string, signal: AbortSignal) {
 function Cover({book}: {book:Match}) {
   return <span className="pickCover" aria-hidden="true">
     <Asterisk size={18}/>
-    {book.cover && <img alt="" src={`https://covers.openlibrary.org/b/id/${book.cover}-M.jpg`}
+    {book.cover && <img alt="" src={coverUrl(book.cover)}
       onError={e => e.currentTarget.hidden = true}/>}
   </span>
 }

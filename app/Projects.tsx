@@ -119,7 +119,7 @@ export function Archive(){
 
 function linkName(url:string){
   const host=new URL(url).hostname.replace(/^www\./,"")
-  return ({"github.com":"GitHub","behance.net":"Behance","youtube.com":"Watch demo","pypi.org":"PyPI","npmjs.com":"npm"} as Record<string,string>)[host]||"Visit site"
+  return ({"github.com":"GitHub","devpost.com":"Devpost","behance.net":"Behance","youtube.com":"Watch demo","pypi.org":"PyPI","npmjs.com":"npm"} as Record<string,string>)[host]||"Visit site"
 }
 
 export function ProjectPage({slug}:{slug:string}){
@@ -174,7 +174,7 @@ export function ProjectPage({slug}:{slug:string}){
           <div className="demoPlayer">
             <video ref={player} src={p.video} poster={p.poster||undefined} controls={started} playsInline
               preload="none" aria-label={p.name+" demo"} onPlay={()=>setStarted(true)}>
-              {p.captions&&<track kind="captions" srcLang="en" label="English" src={p.captions}/>}
+              {p.captions&&<track default kind="captions" srcLang="en" label="English" src={p.captions}/>}
               <a href={p.video}>Open the demo video</a>
             </video>
             {!started&&<button className="playDemo" onClick={()=>player.current?.play().catch(()=>setStarted(true))}>
@@ -185,6 +185,18 @@ export function ProjectPage({slug}:{slug:string}){
         </div>:photo(current)}
         <figcaption>{!p.video&&controls}{p.note&&<span>{p.note}</span>}</figcaption>
       </figure>
+      {p.youtube&&<figure className="storyArt">
+        <figcaption>
+          <small>Project demo</small>
+          <a href={"https://youtu.be/"+p.youtube} target="_blank" rel="noopener noreferrer">
+            Open on YouTube <ArrowUpRight size={15}/>
+          </a>
+        </figcaption>
+        <iframe className="projectVideo" title={p.name+" demo on YouTube"}
+          src={"https://www.youtube-nocookie.com/embed/"+p.youtube+"?playsinline=1"}
+          loading="lazy" referrerPolicy="strict-origin-when-cross-origin"
+          allow="encrypted-media; picture-in-picture" allowFullScreen/>
+      </figure>}
       {slug==="rename-contacts"&&<ContactDemo/>}
       <div className="storyText">
         <aside>

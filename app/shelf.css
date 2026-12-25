@@ -143,8 +143,20 @@ html:has(#books dialog[open]){overflow:hidden}
   @keyframes bookReveal{from{opacity:0;transform:translateY(4px)}}
   .guestBooks .pickRow:first-child{animation:shelve .45s ease-out}
 }
-.detailCover{float:left;margin:12px 18px 12px 0;width:22%;max-height:132px;object-fit:contain}
-.bookDetail .pickActions{clear:both}
+.bookCard:has(.bookSummary) .closeBook{top:calc(var(--pad) - 12px)}
+.bookSummary{display:flex;align-items:center;gap:clamp(14px,4vw,22px);margin:24px 0}
+.detailCover{flex:none;width:24%;aspect-ratio:2/3;object-fit:contain;filter:drop-shadow(0 2px 3px #21130820)}
+.bookSummary>div{min-width:0}
+.bookSummary h3{padding:0;margin:0;font-size:clamp(23px,6.6vw,34px);line-height:1.1;text-wrap:balance;letter-spacing:-.04em}
+.bookSummary p{margin-top:10px;line-height:1.4;text-wrap:pretty}
+.bookSummary p span{display:block}
+.bookSummary p span+span{margin-top:3px;color:var(--muted);font-size:14px}
+.bookSummary+.pickActions{padding-top:10px;margin-bottom:-10px;flex-wrap:wrap}
+.bookSummary+.pickActions a{min-height:44px}
+@media(max-width:420px){
+  .bookSummary{margin:20px 0}
+  .bookSummary p{font-size:15px}
+}
 .moreBooks{display:flex;gap:8px 22px;flex-wrap:wrap;margin-bottom:16px}
 .moreBooks button{font:17px var(--serif);text-decoration:underline;text-underline-offset:4px}
 .modelShelf.textShelf{background:none}

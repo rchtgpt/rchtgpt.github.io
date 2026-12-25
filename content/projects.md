@@ -27,13 +27,17 @@ projects:
       - image: /project-gallery/rd-confirm.webp
         alt: Confirming a batch of eight files
     story: >-
-      I started this in 2021 after one too many hackathons left me with folders
-      full of inconsistent names. In 2026 I rebuilt it around the part I used to
-      do by hand, checking which names I actually wanted to keep.
+      I like keeping the files and folders on my computer organized. But whenever
+      I participated in hackathons, I’d end up naming files and folders in a rush,
+      with little consistency. I got tired of manually renaming them afterwards,
+      so in 2021, I built a tool to automate the process.
     process: >-
-      I put the old and new names side by side. Space keeps a file exactly as it is.
-      One confirmation applies the rest, after checking again for changed files
-      and naming conflicts. Everything runs locally.
+      I built a command-line tool in Python that lets you rename multiple files
+      and folders at once. You simply choose a folder and a naming format, such
+      as “hello-world”, “hello_world”, or “Hello World”. In 2026, I rebuilt the
+      tool to let users preview the changes, skip files they want to leave
+      untouched, and rename the rest in one go. Everything runs locally on your
+      computer.
     url: https://github.com/rchtgpt/rename-dirs
     extra: https://pypi.org/project/rename-dirs/
   - slug: rename-contacts
@@ -86,17 +90,18 @@ projects:
       back through the aisles?
     process: >-
       I led the development of the idea and the mobile app. The app connects a
-      shopping list to an in map and a route through the store. Our team placed
+      shopping list to an indoor map and a route through the store. Our team placed
       first among 80 participants and presented to an audience of over 550.
     url: https://github.com/rchtgpt/EasyAisle
     extra: https://www.youtube.com/shorts/EIcqJpkKyv0
   - slug: blurred-ai
     date: 2024-02-17
-    category: Tools
+    category: Apps
     tools: Python · TreeHacks
     name: BlurredAI
     description: A desktop app that masks sensitive details in AI prompts.
     image: /project-gallery/blurred-ai.webp
+    youtube: https://youtu.be/O9Tb7jkQ7uI
     note: Built at TreeHacks
     story: >-
       We wanted to ask questions about a document without sending every
@@ -117,6 +122,7 @@ projects:
     name: speakAR
     description: Describe an object out loud and see it in the room.
     image: /project-gallery/speak-ar.webp
+    youtube: https://youtu.be/kMwfdIhDBbY
     story: >-
       Our team explored how someone could make a 3D scene without knowing how to
       model one. A spoken description is the starting point.
@@ -127,36 +133,40 @@ projects:
     gallery:
       - image: /project-gallery/speak-ar-2.webp
     url: https://github.com/rchtgpt/NL2AR
+    extra: https://devpost.com/software/nl2ar
   - slug: captain-grok
     date: 2025-12-07
-    category: Apps
+    category: Hardware
     tools: Python · WebSockets
     name: Captain Grok
-    description: A voice-controlled drone with a live camera feed.
+    description: A voice-controlled drone that can do a flip on command.
     image: /project-gallery/captain-grok-team.webp
     alt: The Captain Grok team watches a DJI Tello hover at the xAI Hackathon.
     video: /project-gallery/captain-grok-demo.mp4
     poster: /project-gallery/captain-grok-demo.jpg
     captions: /project-gallery/captain-grok-demo.vtt
+    youtube: https://youtu.be/HTVBVcilBCI
     gallery:
       - image: /project-gallery/captain-grok-talk.webp
         alt: A speaker joins the hackathon by video call on two screens above the audience.
     story: >-
-      We built Captain Grok for the xAI Hackathon in December 2025. You can give
-      a DJI Tello flight instructions over the phone. The web interface shows a transcript
-      alongside the drone’s live camera feed so you can see what it heard and
-      what it sees.
+      We built Captain Grok for the xAI Hackathon in December 2025. In the demo,
+      Krish asks our DJI Tello to take off and do a flip. It happens so fast
+      that we added a slow-motion replay at the end.
     process: >-
-      The system uses speech recognition and Grok to interpret instructions. A
-      mock mode lets the team test the interface without flying the drone.
+      We used speech recognition to turn instructions given over the phone into
+      text. Grok translates that text into commands the drone can follow. Our
+      web app shows the transcript alongside the drone’s live camera feed.
+      We also built a test mode so we could try commands without flying the drone.
     url: https://github.com/rchtgpt/captain-grok
+    extra: https://devpost.com/software/captain-grok
   - slug: ctrl-freak
     date: 2023-07-14
     category: Apps
     tools: "Flutter · Dart "
     name: Ctrl Freak
     description: A visual training log for tracking changes in muscle definition.
-    image: /project-gallery/ctrl_freak.webp
+    image: /project-gallery/ctrl-freak-2.webp
     story: >-
       A workout log can tell you how much you lifted last week. We wanted a way
       to see how your body changed over the same stretch of time.
@@ -164,8 +174,6 @@ projects:
       I worked on the home screen, navigation and capture flow. The app
       organizes progress photos so you can revisit a particular muscle group
       over time.
-    gallery:
-      - image: /project-gallery/ctrl-freak-2.webp
     url: https://github.com/rchtgpt/ctrl_freaks
   - slug: gitg0
     date: 2020-11-17
@@ -200,39 +208,6 @@ projects:
       The patient can revisit previous prescriptions and see upcoming doses in
       one place.
     url: https://github.com/MLH-Fellowship/soochit
-  - slug: greenplate
-    date: 2024-02-21
-    category: Apps
-    tools: Java · Android
-    name: GreenPlate
-    description: A kitchen inventory, recipe browser and shopping list in one app.
-    image: /project-gallery/greenplate.webp
-    story: >-
-      We built GreenPlate for a software engineering course at Georgia Tech. The
-      idea was to connect what you have in your kitchen with what you can cook
-      and what you still need to buy.
-    process: >-
-      I worked on the profile and ingredient screens, loading recipes from the
-      database, shopping list entries and tests around ingredient quantities.
-    gallery:
-      - image: /project-gallery/greenplate-2.webp
-    url: https://github.com/rchtgpt/CS2340A_Team26
-  - slug: hush
-    date: "2020"
-    category: Design
-    tools: Research · Visual identity
-    name: Hush
-    description: A design study on the routines of new parents.
-    image: /project-gallery/hush.webp
-    story: >-
-      We asked 11 new parents about the hardest parts of caring for a child. Ten
-      mentioned sleep deprivation. That small survey gave us a concrete starting
-      point for Hush.
-    process: >-
-      I explored a visual identity using a sleeping face, hanging stars and a
-      plant. The color studies show how the same mark feels against different
-      backgrounds.
-    url: https://www.behance.net/gallery/107152265/Hush
   - slug: kyt
     date: 2020-08
     category: Apps
@@ -249,22 +224,6 @@ projects:
       codebase and helped outline how the service might operate as a business.
     url: https://www.behance.net/gallery/102612727/Kyt-Know-your-traveller
     extra: https://github.com/kyt-app/kyt-mobile
-  - slug: ballon
-    date: 2020-08
-    category: Design
-    tools: Branding · Research
-    name: Ballon
-    description: An election system designed around the constraints of 2020.
-    image: /project-gallery/ballon.webp
-    note: CORE Creative · First place
-    story: >-
-      Our brief was to rethink how elections could work during COVID-19. We
-      explored letting people vote from home while keeping a physical process
-      for people who needed it.
-    process: >-
-      I worked on understanding voters’ needs, the visual identity and the
-      business side of the proposal.
-    url: https://www.behance.net/gallery/103725981/Ballon-Elections-revamped
   - slug: cyber-congress
     date: 2021-04-18
     category: Design
@@ -383,20 +342,6 @@ projects:
       The illustration uses a limited brown palette, round lights and a grid
       behind the figure.
     url: https://www.behance.net/gallery/94511873/Ansh-Vector-Project
-  - slug: gci
-    date: "2019"
-    category: Research
-    tools: Mifos · Google Code-in
-    name: Google Code-in
-    description: Design, engineering and financial inclusion research for Mifos.
-    image: /project-gallery/gci.webp
-    story: >-
-      I documented 65 tasks from Google Code-in. Some involved Android fixes and
-      wireframes, others involved researching digital financial services in
-      different countries.
-    process: >-
-      I also designed this graphic for the collaboration between Google Code-in
-      and Mifos. Several of the interface projects have their own entries here.
   - slug: tedx
     date: 2019-12
     category: Design
@@ -411,18 +356,4 @@ projects:
       The work ranged from large event banners and posters to speaker materials
       and mementos. The red and black treatment ties the different sizes
       together.
-  - slug: blend
-    date: 2019-10
-    category: Design
-    tools: Illustration · Mobile design
-    name: Blend
-    description: A retro makeup palette and mobile store concept.
-    image: /project-gallery/blend.webp
-    story: >-
-      Our team explored how a cosmetics brand could make different communities
-      feel welcome. I worked on audience research and illustrations of the
-      makeup tools.
-    process: >-
-      I carried the colors and geometric forms of the palette through to the
-      mobile shopping screens.
 ---

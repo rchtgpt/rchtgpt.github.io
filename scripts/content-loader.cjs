@@ -22,6 +22,14 @@ function validate(data,fields,location){
     const value=data[key]
     if(!value&&!field.required){data[key]="";continue}
     if(typeof value!=="string"||!value.trim())throw Error(label+" needs text")
+    if(key==="youtube"){
+      const url=new URL(value)
+      const host=url.hostname.replace(/^www\./,"")
+      const id=host==="youtu.be"?url.pathname.slice(1):
+        host==="youtube.com"&&url.pathname==="/watch"?url.searchParams.get("v"):null
+      if(!id||!/^[-\w]{11}$/.test(id))throw Error(label+" needs a YouTube share or watch URL")
+      data[key]=id
+    }
     if((key==="url"||key==="extra")&&!/^https?:\/\/[^\s]+$/i.test(value))throw Error(label+" needs an http or https URL")
     if(["image","file"].includes(field.type)&&!/^\/(?!\/)/.test(value))throw Error(label+" needs a local file path beginning with /")
   }

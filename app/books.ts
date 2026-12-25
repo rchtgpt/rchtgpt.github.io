@@ -1,6 +1,7 @@
 import collection, {original} from "../content/books.md"
 export {collection,original}
 export type Book = {title:string; author:string; work_id?:string; edition?:string; cover?:number|null}
+export const coverUrl=(id:number)=>`https://covers.openlibrary.org/b/id/${id}-M.jpg`
 export const keyFor=(title:string)=>title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]/gu,'')
 
 // The camera and accessible buttons use the same model coordinates.

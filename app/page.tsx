@@ -48,6 +48,28 @@ function Social(){
  return <div className="social">{site.socials.map(({name,url})=>
    <a key={url} href={url}>{name} <ArrowUpRight size={16}/></a>)}</div>
 }
+function Copyright(){
+  const [year,setYear]=useState("")
+  useEffect(()=>{
+    const formatter=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric"})
+    const hour=3600000
+    let timer:number
+    function refresh(){
+      window.clearTimeout(timer)
+      const now=Date.now()
+      setYear(formatter.format(now))
+      // Align with the hour so a tab opened mid-hour updates at midnight.
+      timer=window.setTimeout(refresh,hour-now%hour)
+    }
+    refresh()
+    document.addEventListener("visibilitychange",refresh)
+    return ()=>{
+      window.clearTimeout(timer)
+      document.removeEventListener("visibilitychange",refresh)
+    }
+  },[])
+  return <span className="copyright">{site.copyright.replace("{year}",year)}</span>
+}
 function scrollToSection(animate: boolean) {
   const section = location.pathname.split("/")[1] || "top"
   const smooth = animate && !matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -152,7 +174,7 @@ export default function Home(){
    <footer>
      <Social/>
      <a className="back" href="/" onClick={navigate}>{site.back} <ArrowUp size={16}/></a>
-     <span className="copyright">{site.copyright}</span>
+     <Copyright/>
    </footer>
  </main>
 }

@@ -31,7 +31,7 @@ async function resolveBook(link) {
     const key=(record.author||record).key
     if(/^\/authors\/OL\d+A$/.test(key))authors.push((await lookup(key.slice(1))).name)
   }
-  return {title:entry.title, author:authors.join(" & ")||entry.by_statement||"",work_id,
+  return {title:entry.title, author:[...new Set(authors)].join(" & ")||entry.by_statement||"",work_id,
     edition:id.endsWith("M")?id:undefined,cover:entry.covers?.find(n=>n>0)}
 }
 

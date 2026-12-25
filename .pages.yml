@@ -27,7 +27,7 @@ content:
         fields:
           - {name: slug, label: Page address, type: string, required: true, description: "Unique lowercase words with hyphens. Keep stable to preserve links."}
           - {name: date, label: Project date, type: string, required: true, description: "Use YYYY-MM-DD, YYYY-MM or YYYY. Newest projects appear first. Only the year is displayed."}
-          - {name: category, label: Category, type: select, options: {values: [Apps, Design, Tools, Research, Open source]}, required: true}
+          - {name: category, label: Category, type: select, options: {values: [Apps, Design, Hardware, Tools, Research, Open source]}, required: true}
           - {name: tools, label: Tools or context, type: string, required: true}
           - {name: name, label: Project name, type: string, required: true}
           - {name: description, label: Description, type: text, required: true}
@@ -36,6 +36,7 @@ content:
           - {name: video, label: Demo video, type: file, description: "A portrait MP4 to play alongside the photos."}
           - {name: poster, label: Video preview, type: image}
           - {name: captions, label: English video captions, type: file, description: "WebVTT file for the demo."}
+          - {name: youtube, label: YouTube video, type: string, description: "Paste a YouTube share or watch URL to embed it below the gallery."}
           - {name: note, label: Caption or credit, type: string}
           - {name: story, label: Background, type: text, required: true}
           - {name: process, label: What I worked on, type: text, required: true}
@@ -88,7 +89,7 @@ content:
           - {name: name, label: Link label, type: string, required: true}
           - {name: url, label: Profile URL, type: string, required: true}
       - {name: back, label: Back to top link, type: string}
-      - {name: copyright, label: Copyright, type: string}
+      - {name: copyright, label: Copyright, type: string, description: "Use {year} for the current year in New York."}
   - name: bookshelf
     label: Bookshelf and recommendation text
     type: file

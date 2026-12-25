@@ -54,6 +54,8 @@
 }
 .storyArt figcaption{justify-content:space-between;gap:10px;flex-wrap:wrap}
 .storyArt figcaption:not(:empty){padding-top:6px;min-height:40px}
+.storyArt figcaption a{display:inline-flex;align-items:center;gap:4px;margin-left:auto;min-height:44px;color:var(--blue)}
+.projectVideo{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:7px;background:var(--ink)}
 .imageControls{gap:6px;white-space:nowrap}
 .imageControls button,.closeWork{width:44px;height:44px;display:grid;place-items:center;color:var(--blue)}
 .imageControls button:first-child{margin-left:-12px}

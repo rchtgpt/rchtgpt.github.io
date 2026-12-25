@@ -16,5 +16,5 @@ socials:
   - name: X
     url: https://x.com/rchtgpt
 back: Back to top
-copyright: © 2027 Rachit Gupta
+copyright: © {year} Rachit Gupta
 ---

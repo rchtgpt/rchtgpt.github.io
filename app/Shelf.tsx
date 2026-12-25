@@ -5,8 +5,10 @@ import BookSearch from "./BookSearch"
 import {isMine, listBooks, removePick, type PickedBook} from "./recommendations"
 import {useEffect,useState,useRef,useCallback} from "react"
 import {ArrowUpRight, Plus, X} from "lucide-react"
-import {capacity,collection,type Book} from "./books"
+import {capacity,collection,coverUrl,type Book} from "./books"
 import "./shelf.css"
+
+const shelfCovers=[...new Set(collection.flatMap(book=>book.cover?[book.cover]:[]))]
 
 const jackets=[
   ["#17232a","#ffc15d",179],["#302d37","#ead59c",194],["#384536","#faf0cb",209],
@@ -84,6 +86,10 @@ export default function Shelf(){
     </button>
   }
   return <section id="books" tabIndex={-1} aria-labelledby="shelfTitle">
+    {/* Start with the page and keep the images in the browser cache for the dialog. */}
+    <div hidden>
+      {shelfCovers.map(id=><img key={id} src={coverUrl(id)} alt="" loading="eager" fetchPriority="low" decoding="async"/>)}
+    </div>
     <small>{shelf.label}</small>
     <Bookcase open={open}/>
     {collection.length>capacity&&<div className="moreBooks">{collection.slice(capacity).map(b=>
@@ -110,9 +116,14 @@ export default function Shelf(){
         {view.kind==="search" ? <BookSearch onAdded={added}/> :
           view.kind==="details" ? <div className="bookDetail">
             <small>{isMine(view.book)?"your pick":"pick_id" in view.book?"visitor pick":"my shelf"}</small>
-            {view.book.cover&&<img className="detailCover" alt="" src={"https://covers.openlibrary.org/b/id/"+view.book.cover+"-M.jpg"} onError={e=>e.currentTarget.hidden=true}/>}
-            <h3 id="bookTitle">{view.book.title}</h3>
-            <p>{view.book.author}</p>
+            <div className="bookSummary">
+              {view.book.cover&&<img className="detailCover" alt="" src={coverUrl(view.book.cover)} onError={e=>e.currentTarget.hidden=true}/>}
+              <div>
+                <h3 id="bookTitle">{view.book.title}</h3>
+                {view.book.author&&<p>{view.book.author.split(" · ").map((credit,i)=>
+                  <span key={i}>{credit}</span>)}</p>}
+              </div>
+            </div>
             <div className="pickActions">
               <a href={view.book.edition?"https://openlibrary.org/books/"+view.book.edition:view.book.work_id?"https://openlibrary.org/works/"+view.book.work_id:"https://openlibrary.org/search?q="+encodeURIComponent(view.book.title+" "+view.book.author)}>Open Library <ArrowUpRight size={15}/></a>
               {isMine(view.book)&&<button className="managePick" onClick={()=>{
